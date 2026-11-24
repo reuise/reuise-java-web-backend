@@ -24,6 +24,7 @@ import dev.reuise.web.core.document.DocumentIcon;
 import dev.reuise.web.core.document.ExternalResource;
 import dev.reuise.web.core.document.ExternalScript;
 import dev.reuise.web.core.document.ExternalStyleSheet;
+import dev.reuise.web.core.document.HydrationJson;
 import dev.reuise.web.core.document.ImportMap;
 import dev.reuise.web.core.document.Metadata;
 import dev.reuise.web.core.document.StructuredData;
@@ -43,6 +44,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
 // Option: Children - CORE
+// Option: Hydrate - WEB_BACKEND
 // Option: Id - WEB
 // Option: TagName - WEB
 // Option: XmlNamespace - WEB
@@ -53,6 +55,7 @@ import java.util.stream.Collectors;
 // Option: Data - WEB
 // Option: Style - WEB
 // Option: InlineStyle - WEB
+// Option: LinkLocale - WEB
 // Option: Rehydration - WEB
 // Option: ContentEditable - WEB
 // Option: StoreInElementOptions - WEB
@@ -145,7 +148,11 @@ public abstract class DefaultWebBackendDocument<S extends DefaultWebBackendDocum
     }
 
     private String getStructuredDataProperties(StructuredDataType type) {
-        return type.getProperties().entrySet().stream().map(e -> getStructuredDataProperty(e)).collect(Collectors.joining(","));
+        List<String> properties = new ArrayList<>();
+        Map<String, Object> jsonProperties = type.getJsonProperties();
+        type.getProperties().entrySet().stream().filter(entry -> !jsonProperties.containsKey(entry.getKey())).map(this::getStructuredDataProperty).forEach(properties::add);
+        jsonProperties.forEach((key, value) -> properties.add((jsonString(key) + ":") + HydrationJson.encode(value)));
+        return String.join(",", properties);
     }
 
     private String getStructuredDataProperty(Map.Entry<String, String> e) {
@@ -243,6 +250,8 @@ public abstract class DefaultWebBackendDocument<S extends DefaultWebBackendDocum
 
     protected Map<String, Object> model;
 
+    private static final Map<Class<?>, CoreComponentOptions> clientConfigurationDefaults = new java.util.concurrent.ConcurrentHashMap<>();
+
     protected DefaultWebBackendDocument(O options) {
         super(options);
         if (options.getComponent() == null)
@@ -284,6 +293,17 @@ public abstract class DefaultWebBackendDocument<S extends DefaultWebBackendDocum
             body.setTheme(theme);
 
         this.parentComponentPart.setTheme(theme);
+        return self();
+    }
+
+    @Override
+    public boolean isHydrate() {
+        return baseComponentPart.isHydrate();
+    }
+
+    @Override
+    public S setHydrate(Boolean hydrate) {
+        this.baseComponentPart.setHydrate(hydrate);
         return self();
     }
 
@@ -1108,6 +1128,19 @@ public abstract class DefaultWebBackendDocument<S extends DefaultWebBackendDocum
     // Implementation
     @Override
     public void writeTo(PrintWriter writer) {
+        String managedStructuredData = ((structuredData != null) && structuredData.isManaged()) ? structuredData.toJson() : null;
+        if (metadata != null) {
+            Metadata.validateManaged(metadata);
+            for (Metadata item : metadata) {
+                if ((!item.isManaged()) || item.isProperty())
+                    continue;
+
+                String name = item.getName();
+                if (((("description".equalsIgnoreCase(name) && (description != null)) || (("keywords".equalsIgnoreCase(name) && (keywords != null)) && (!keywords.isEmpty()))) || ("theme-color".equalsIgnoreCase(name) && (themeColor != null))) || ("viewport".equalsIgnoreCase(name) && (viewport != null)))
+                    throw new IllegalArgumentException("Managed metadata conflicts with document option: " + name);
+
+            }
+        }
         // Scope component style deduplication to this single document render, so identical
         // components on this page can share one <style> element without leaking state across
         // unrelated requests.
@@ -1176,7 +1209,7 @@ public abstract class DefaultWebBackendDocument<S extends DefaultWebBackendDocum
             writer.write(("<meta name=\"viewport\" content=\"" + HtmlEscaper.attribute(viewport)) + "\">");
 
         if (metadata != null)
-            metadata.forEach(m -> writer.write(((("<meta name=\"" + HtmlEscaper.attribute(m.getName())) + "\" content=\"") + HtmlEscaper.attribute(m.getContent())) + "\">"));
+            metadata.forEach(m -> writer.write((((((((("<meta " + (m.isProperty() ? "property" : "name")) + "=\"") + HtmlEscaper.attribute(m.getName())) + "\" content=\"") + HtmlEscaper.attribute(m.getContent())) + "\"") + (m.isManaged() ? " data-reuise-metadata=\"owned\"" : "")) + (m.isManaged() && m.isRepeatable() ? " data-reuise-repeatable=\"true\"" : "")) + ">"));
 
         if (manifest != null)
             writer.write(("<link rel=\"manifest\" href=\"" + HtmlEscaper.attribute(manifest)) + "\">");
@@ -1292,44 +1325,39 @@ public abstract class DefaultWebBackendDocument<S extends DefaultWebBackendDocum
         }
         writer.write("</script>");
         if (structuredData != null) {
-            writer.write("<script type=\"application/ld+json\">");
-            writer.write(getStructuredDataTypes(structuredData.getTypes()));
+            writer.write(("<script type=\"application/ld+json\"" + (structuredData.isManaged() ? " data-reuise-structured-data=\"owned\"" : "")) + ">");
+            writer.write(structuredData.isManaged() ? managedStructuredData : getStructuredDataTypes(structuredData.getTypes()));
             writer.write("</script>");
         }
         writer.write("</head>");
-        // writer.write("<body"+((viewId != null && !viewId.isEmpty()) ? " data-viewid=\""+viewId+"\"" : "")+">");
         this.parentComponentPart.writeTo(writer);
-        // writer.write("</body>");
         writer.write("</html>");
     }
 
+    public String getClientConfigurationType() {
+        return "Document";
+    }
+
+    public boolean isClientHydrationRequired() {
+        return true;
+    }
+
+    public void synchronizeClientAttributes() {
+    }
+
     public Map<String, Object> getClientConfiguration() {
+        dev.reuise.core.CoreComponentOptions defaults = clientConfigurationDefaults.computeIfAbsent(getComponentFactory().getClass(), ignored -> getComponentFactory().createDocumentOptions());
         java.util.Map<String, Object> values = new java.util.LinkedHashMap<>();
-        values.put("tooltip", getTooltip());
-        values.put("contentEditable", isContentEditable());
-        if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getMargin())) values.put("margin", getMargin());
-        if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getMarginTop())) values.put("marginTop", getMarginTop());
-        if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getMarginRight())) values.put("marginRight", getMarginRight());
-        if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getMarginBottom())) values.put("marginBottom", getMarginBottom());
-        if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getMarginLeft())) values.put("marginLeft", getMarginLeft());
-        if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getWidth())) values.put("width", getWidth());
-        if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getMinWidth())) values.put("minWidth", getMinWidth());
-        if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getMaxWidth())) values.put("maxWidth", getMaxWidth());
-        if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getHeight())) values.put("height", getHeight());
-        if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getMinHeight())) values.put("minHeight", getMinHeight());
-        if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getMaxHeight())) values.put("maxHeight", getMaxHeight());
-        values.put("visible", isVisible());
-        values.put("enabled", isEnabled());
-        values.put("title", getTitle());
-        values.put("viewId", getViewId());
-        values.put("description", getDescription());
-        values.put("themeColor", getThemeColor());
-        values.put("language", getLanguage());
-        values.put("textDirection", getTextDirection() == null ? null : getTextDirection().name());
-        values.put("path", getPath());
-        values.put("url", getUrl());
-        values.put("charset", getCharset());
-        java.util.List<java.util.Map<String, Object>> states = new java.util.ArrayList<>(); for (dev.reuise.core.State state : getStyleStates()) { if (state == null) continue; java.util.Map<String, Object> stateValues = new java.util.LinkedHashMap<>(); if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getMargin(state))) stateValues.put("margin", getMargin(state)); if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getMarginTop(state))) stateValues.put("marginTop", getMarginTop(state)); if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getMarginRight(state))) stateValues.put("marginRight", getMarginRight(state)); if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getMarginBottom(state))) stateValues.put("marginBottom", getMarginBottom(state)); if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getMarginLeft(state))) stateValues.put("marginLeft", getMarginLeft(state)); if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getWidth(state))) stateValues.put("width", getWidth(state)); if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getMinWidth(state))) stateValues.put("minWidth", getMinWidth(state)); if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getMaxWidth(state))) stateValues.put("maxWidth", getMaxWidth(state)); if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getHeight(state))) stateValues.put("height", getHeight(state)); if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getMinHeight(state))) stateValues.put("minHeight", getMinHeight(state)); if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getMaxHeight(state))) stateValues.put("maxHeight", getMaxHeight(state)); stateValues.put("visible", isVisible(state)); if (!stateValues.isEmpty()) states.add(dev.reuise.web.core.hydration.ClientConfiguration.state(state, stateValues)); };
-        return dev.reuise.web.core.hydration.ClientConfiguration.snapshot("Document", values, states);
+        dev.reuise.web.core.hydration.ClientConfiguration.putDifferent(values, "title", getTitle(), defaults.getOptionValue("title"));
+        dev.reuise.web.core.hydration.ClientConfiguration.putDifferent(values, "viewId", getViewId(), defaults.getOptionValue("viewId"));
+        dev.reuise.web.core.hydration.ClientConfiguration.putDifferent(values, "description", getDescription(), defaults.getOptionValue("description"));
+        dev.reuise.web.core.hydration.ClientConfiguration.putDifferent(values, "themeColor", getThemeColor(), defaults.getOptionValue("themeColor"));
+        dev.reuise.web.core.hydration.ClientConfiguration.putDifferent(values, "language", getLanguage(), defaults.getOptionValue("language"));
+        dev.reuise.web.core.hydration.ClientConfiguration.putDifferent(values, "textDirection", getTextDirection(), defaults.getOptionValue("textDirection"));
+        dev.reuise.web.core.hydration.ClientConfiguration.putDifferent(values, "path", getPath(), defaults.getOptionValue("path"));
+        dev.reuise.web.core.hydration.ClientConfiguration.putDifferent(values, "url", getUrl(), defaults.getOptionValue("url"));
+        dev.reuise.web.core.hydration.ClientConfiguration.putDifferent(values, "charset", getCharset(), defaults.getOptionValue("charset"));
+        java.util.List<java.util.Map<String, Object>> states = new java.util.ArrayList<>(); java.util.Set<dev.reuise.core.State> hydrationStates = new java.util.LinkedHashSet<>(getStyleStates()); hydrationStates.addAll(((dev.reuise.core.option.OptionStateTracker) getBaseComponentPart()).getRecordedOptionStates()); for (dev.reuise.core.State state : hydrationStates) { if (state == null) continue; java.util.Map<String, Object> stateValues = new java.util.LinkedHashMap<>(); if (!stateValues.isEmpty()) states.add(dev.reuise.web.core.hydration.ClientConfiguration.state(state, stateValues)); };
+        return dev.reuise.web.core.hydration.ClientConfiguration.compact(values, states);
     }
 }

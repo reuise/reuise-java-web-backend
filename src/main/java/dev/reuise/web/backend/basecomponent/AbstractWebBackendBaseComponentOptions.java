@@ -1,5 +1,6 @@
 package dev.reuise.web.backend.basecomponent;
 import dev.reuise.core.CoreComponentOptions;
+import dev.reuise.core.option.ComponentOption;
 import dev.reuise.web.core.basecomponent.AbstractWebBaseComponentOptions;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -21,6 +22,26 @@ public abstract class AbstractWebBackendBaseComponentOptions<S extends AbstractW
 
     public void onInitialize() {
         super.onInitialize();
+    }
+
+    @Override
+    public boolean isHydrate() {
+        return Boolean.TRUE.equals(getOptionValue("hydrate"));
+    }
+
+    @Override
+    public ComponentOption<Boolean> getHydrateOption() {
+        return ((ComponentOption<Boolean>) (getOption("hydrate")));
+    }
+
+    @Override
+    public S setHydrate(Boolean hydrate) {
+        setOption("hydrate", hydrate);
+        return self();
+    }
+
+    private void setDefaultHydrate(Boolean hydrate) {
+        setDefaultOption("hydrate", hydrate);
     }
 
     public WebBackendBaseComponent getComponent() {

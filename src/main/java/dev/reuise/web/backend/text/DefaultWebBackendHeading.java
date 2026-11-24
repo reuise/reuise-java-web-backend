@@ -35,6 +35,7 @@ import java.util.Set;
 // Option: FontStyle - CORE
 // Option: HighlightText - CORE
 // Option: Children - CORE
+// Option: Hydrate - WEB_BACKEND
 // Option: Id - WEB
 // Option: TagName - WEB
 // Option: XmlNamespace - WEB
@@ -45,6 +46,7 @@ import java.util.Set;
 // Option: Data - WEB
 // Option: Style - WEB
 // Option: InlineStyle - WEB
+// Option: LinkLocale - WEB
 // Option: Rehydration - WEB
 // Option: ContentEditable - WEB
 // Option: StoreInElementOptions - WEB
@@ -113,6 +115,8 @@ public abstract class DefaultWebBackendHeading<S extends DefaultWebBackendHeadin
 
     protected final WebBackendBaseComponentPart baseComponentPart;
 
+    private static final Map<Class<?>, CoreComponentOptions> clientConfigurationDefaults = new java.util.concurrent.ConcurrentHashMap<>();
+
     protected DefaultWebBackendHeading(O options) {
         super(options);
         if (options.getComponent() == null)
@@ -161,6 +165,17 @@ public abstract class DefaultWebBackendHeading<S extends DefaultWebBackendHeadin
 
     public WebBackendParentComponentPart getParentComponentPart() {
         return parentComponentPart;
+    }
+
+    @Override
+    public boolean isHydrate() {
+        return baseComponentPart.isHydrate();
+    }
+
+    @Override
+    public S setHydrate(Boolean hydrate) {
+        this.baseComponentPart.setHydrate(hydrate);
+        return self();
     }
 
     @Override
@@ -390,32 +405,25 @@ public abstract class DefaultWebBackendHeading<S extends DefaultWebBackendHeadin
         writeEndTag(writer, "h" + level);
     }
 
+    public String getClientConfigurationType() {
+        return "Heading";
+    }
+
+    public boolean isClientHydrationRequired() {
+        if (getAnimation() != null) return true; return false;
+    }
+
+    public void synchronizeClientAttributes() {
+    }
+
     public Map<String, Object> getClientConfiguration() {
+        dev.reuise.core.CoreComponentOptions defaults = clientConfigurationDefaults.computeIfAbsent(getComponentFactory().getClass(), ignored -> getComponentFactory().createHeadingOptions());
         java.util.Map<String, Object> values = new java.util.LinkedHashMap<>();
-        values.put("tooltip", getTooltip());
-        values.put("contentEditable", isContentEditable());
-        if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getMargin())) values.put("margin", getMargin());
-        if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getMarginTop())) values.put("marginTop", getMarginTop());
-        if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getMarginRight())) values.put("marginRight", getMarginRight());
-        if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getMarginBottom())) values.put("marginBottom", getMarginBottom());
-        if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getMarginLeft())) values.put("marginLeft", getMarginLeft());
-        if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getWidth())) values.put("width", getWidth());
-        if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getMinWidth())) values.put("minWidth", getMinWidth());
-        if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getMaxWidth())) values.put("maxWidth", getMaxWidth());
-        if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getHeight())) values.put("height", getHeight());
-        if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getMinHeight())) values.put("minHeight", getMinHeight());
-        if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getMaxHeight())) values.put("maxHeight", getMaxHeight());
-        values.put("visible", isVisible());
-        values.put("enabled", isEnabled());
-        values.put("loading", isLoading());
-        values.put("text", getText());
-        if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getFontSize())) values.put("fontSize", getFontSize());
-        if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getLineHeight())) values.put("lineHeight", getLineHeight());
-        if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getFontWeight())) values.put("fontWeight", getFontWeight());
-        if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getFontStyle())) values.put("fontStyle", getFontStyle());
-        values.put("highlightText", getHighlightText());
-        values.put("level", getLevel());
-        java.util.List<java.util.Map<String, Object>> states = new java.util.ArrayList<>(); for (dev.reuise.core.State state : getStyleStates()) { if (state == null) continue; java.util.Map<String, Object> stateValues = new java.util.LinkedHashMap<>(); if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getMargin(state))) stateValues.put("margin", getMargin(state)); if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getMarginTop(state))) stateValues.put("marginTop", getMarginTop(state)); if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getMarginRight(state))) stateValues.put("marginRight", getMarginRight(state)); if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getMarginBottom(state))) stateValues.put("marginBottom", getMarginBottom(state)); if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getMarginLeft(state))) stateValues.put("marginLeft", getMarginLeft(state)); if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getWidth(state))) stateValues.put("width", getWidth(state)); if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getMinWidth(state))) stateValues.put("minWidth", getMinWidth(state)); if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getMaxWidth(state))) stateValues.put("maxWidth", getMaxWidth(state)); if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getHeight(state))) stateValues.put("height", getHeight(state)); if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getMinHeight(state))) stateValues.put("minHeight", getMinHeight(state)); if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getMaxHeight(state))) stateValues.put("maxHeight", getMaxHeight(state)); stateValues.put("visible", isVisible(state)); if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getFontSize(state))) stateValues.put("fontSize", getFontSize(state)); if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getLineHeight(state))) stateValues.put("lineHeight", getLineHeight(state)); if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getFontWeight(state))) stateValues.put("fontWeight", getFontWeight(state)); if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getFontStyle(state))) stateValues.put("fontStyle", getFontStyle(state)); if (!stateValues.isEmpty()) states.add(dev.reuise.web.core.hydration.ClientConfiguration.state(state, stateValues)); };
-        return dev.reuise.web.core.hydration.ClientConfiguration.snapshot("Heading", values, states);
+        dev.reuise.web.core.hydration.ClientConfiguration.putDifferent(values, "loading", isLoading(), Boolean.TRUE.equals(defaults.getOptionValue("loading")));
+        dev.reuise.web.core.hydration.ClientConfiguration.putDifferent(values, "highlightText", getHighlightText(), defaults.getOptionValue("highlightText"));
+        dev.reuise.web.core.hydration.ClientConfiguration.putDifferent(values, "level", getLevel(), defaults.getOptionValue("level"));
+        if (getAnimation() != null) values.put("animation", dev.reuise.web.core.hydration.ClientConfiguration.encodeAnimation(getAnimation()));
+        java.util.List<java.util.Map<String, Object>> states = new java.util.ArrayList<>(); java.util.Set<dev.reuise.core.State> hydrationStates = new java.util.LinkedHashSet<>(getStyleStates()); hydrationStates.addAll(((dev.reuise.core.option.OptionStateTracker) getBaseComponentPart()).getRecordedOptionStates()); for (dev.reuise.core.State state : hydrationStates) { if (state == null) continue; java.util.Map<String, Object> stateValues = new java.util.LinkedHashMap<>(); if (!stateValues.isEmpty()) states.add(dev.reuise.web.core.hydration.ClientConfiguration.state(state, stateValues)); };
+        return dev.reuise.web.core.hydration.ClientConfiguration.compact(values, states);
     }
 }

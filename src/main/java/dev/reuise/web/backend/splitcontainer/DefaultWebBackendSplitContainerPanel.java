@@ -37,6 +37,7 @@ import java.util.Set;
 // Option: Inset - CORE
 // Option: BackdropFilter - CORE
 // Option: Children - CORE
+// Option: Hydrate - WEB_BACKEND
 // Option: Id - WEB
 // Option: TagName - WEB
 // Option: XmlNamespace - WEB
@@ -47,6 +48,7 @@ import java.util.Set;
 // Option: Data - WEB
 // Option: Style - WEB
 // Option: InlineStyle - WEB
+// Option: LinkLocale - WEB
 // Option: Rehydration - WEB
 // Option: ContentEditable - WEB
 // Option: StoreInElementOptions - WEB
@@ -117,6 +119,8 @@ public abstract class DefaultWebBackendSplitContainerPanel<S extends DefaultWebB
 
     protected final WebBackendBaseComponentPart baseComponentPart;
 
+    private static final Map<Class<?>, CoreComponentOptions> clientConfigurationDefaults = new java.util.concurrent.ConcurrentHashMap<>();
+
     protected DefaultWebBackendSplitContainerPanel(O options) {
         super(options);
         if (options.getComponent() == null)
@@ -176,6 +180,17 @@ public abstract class DefaultWebBackendSplitContainerPanel<S extends DefaultWebB
 
     public WebBackendParentComponentPart getParentComponentPart() {
         return parentComponentPart;
+    }
+
+    @Override
+    public boolean isHydrate() {
+        return baseComponentPart.isHydrate();
+    }
+
+    @Override
+    public S setHydrate(Boolean hydrate) {
+        this.baseComponentPart.setHydrate(hydrate);
+        return self();
     }
 
     @Override
@@ -437,36 +452,27 @@ public abstract class DefaultWebBackendSplitContainerPanel<S extends DefaultWebB
         writeEndTag(writer);
     }
 
+    public String getClientConfigurationType() {
+        return "SplitContainerPanel";
+    }
+
+    public boolean isClientHydrationRequired() {
+        if (getAnimation() != null) return true; return false;
+    }
+
+    public void synchronizeClientAttributes() {
+        dev.reuise.core.CoreComponentOptions defaults = clientConfigurationDefaults.computeIfAbsent(getComponentFactory().getClass(), ignored -> getComponentFactory().createSplitContainerPanelOptions());
+        Object value0 = isCollapsed(); if (value0 == null) removeAttribute("data-collapsed"); else if (!java.util.Objects.equals(value0, Boolean.TRUE.equals(defaults.getOptionValue("collapsed"))) || getAttribute("data-collapsed") != null) setData("collapsed", value0.toString());;
+        Object value1 = getMinSize(); if (value1 == null) removeAttribute("data-minsize"); else if (!java.util.Objects.equals(value1, defaults.getOptionValue("minSize")) || getAttribute("data-minsize") != null) setData("minSize", value1.toString());;
+        Object value2 = getMaxSize(); if (value2 == null) removeAttribute("data-maxsize"); else if (!java.util.Objects.equals(value2, defaults.getOptionValue("maxSize")) || getAttribute("data-maxsize") != null) setData("maxSize", value2.toString());;
+        Object value3 = getDirection(); if (value3 == null) removeAttribute("data-direction"); else if (!java.util.Objects.equals(value3, defaults.getOptionValue("direction")) || getAttribute("data-direction") != null) setData("direction", value3.toString());;
+    }
+
     public Map<String, Object> getClientConfiguration() {
+        dev.reuise.core.CoreComponentOptions defaults = clientConfigurationDefaults.computeIfAbsent(getComponentFactory().getClass(), ignored -> getComponentFactory().createSplitContainerPanelOptions());
         java.util.Map<String, Object> values = new java.util.LinkedHashMap<>();
-        values.put("tooltip", getTooltip());
-        values.put("contentEditable", isContentEditable());
-        if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getMargin())) values.put("margin", getMargin());
-        if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getMarginTop())) values.put("marginTop", getMarginTop());
-        if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getMarginRight())) values.put("marginRight", getMarginRight());
-        if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getMarginBottom())) values.put("marginBottom", getMarginBottom());
-        if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getMarginLeft())) values.put("marginLeft", getMarginLeft());
-        if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getWidth())) values.put("width", getWidth());
-        if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getMinWidth())) values.put("minWidth", getMinWidth());
-        if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getMaxWidth())) values.put("maxWidth", getMaxWidth());
-        if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getHeight())) values.put("height", getHeight());
-        if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getMinHeight())) values.put("minHeight", getMinHeight());
-        if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getMaxHeight())) values.put("maxHeight", getMaxHeight());
-        values.put("visible", isVisible());
-        values.put("enabled", isEnabled());
-        if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getPadding())) values.put("padding", getPadding());
-        if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getPaddingTop())) values.put("paddingTop", getPaddingTop());
-        if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getPaddingRight())) values.put("paddingRight", getPaddingRight());
-        if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getPaddingBottom())) values.put("paddingBottom", getPaddingBottom());
-        if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getPaddingLeft())) values.put("paddingLeft", getPaddingLeft());
-        values.put("position", getPosition());
-        if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getInset())) values.put("inset", getInset());
-        values.put("collapsed", isCollapsed());
-        if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getSize())) values.put("size", getSize());
-        if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getMinSize())) values.put("minSize", getMinSize());
-        if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getMaxSize())) values.put("maxSize", getMaxSize());
-        values.put("direction", getDirection() == null ? null : getDirection().name());
-        java.util.List<java.util.Map<String, Object>> states = new java.util.ArrayList<>(); for (dev.reuise.core.State state : getStyleStates()) { if (state == null) continue; java.util.Map<String, Object> stateValues = new java.util.LinkedHashMap<>(); if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getMargin(state))) stateValues.put("margin", getMargin(state)); if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getMarginTop(state))) stateValues.put("marginTop", getMarginTop(state)); if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getMarginRight(state))) stateValues.put("marginRight", getMarginRight(state)); if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getMarginBottom(state))) stateValues.put("marginBottom", getMarginBottom(state)); if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getMarginLeft(state))) stateValues.put("marginLeft", getMarginLeft(state)); if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getWidth(state))) stateValues.put("width", getWidth(state)); if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getMinWidth(state))) stateValues.put("minWidth", getMinWidth(state)); if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getMaxWidth(state))) stateValues.put("maxWidth", getMaxWidth(state)); if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getHeight(state))) stateValues.put("height", getHeight(state)); if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getMinHeight(state))) stateValues.put("minHeight", getMinHeight(state)); if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getMaxHeight(state))) stateValues.put("maxHeight", getMaxHeight(state)); stateValues.put("visible", isVisible(state)); if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getPadding(state))) stateValues.put("padding", getPadding(state)); if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getPaddingTop(state))) stateValues.put("paddingTop", getPaddingTop(state)); if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getPaddingRight(state))) stateValues.put("paddingRight", getPaddingRight(state)); if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getPaddingBottom(state))) stateValues.put("paddingBottom", getPaddingBottom(state)); if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getPaddingLeft(state))) stateValues.put("paddingLeft", getPaddingLeft(state)); stateValues.put("position", getPosition(state)); if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getInset(state))) stateValues.put("inset", getInset(state)); stateValues.put("collapsed", isCollapsed(state)); if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getSize(state))) stateValues.put("size", getSize(state)); if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getMinSize(state))) stateValues.put("minSize", getMinSize(state)); if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getMaxSize(state))) stateValues.put("maxSize", getMaxSize(state)); stateValues.put("direction", getDirection(state) == null ? null : getDirection(state).name()); if (!stateValues.isEmpty()) states.add(dev.reuise.web.core.hydration.ClientConfiguration.state(state, stateValues)); };
-        return dev.reuise.web.core.hydration.ClientConfiguration.snapshot("SplitContainerPanel", values, states);
+        if (getAnimation() != null) values.put("animation", dev.reuise.web.core.hydration.ClientConfiguration.encodeAnimation(getAnimation()));
+        java.util.List<java.util.Map<String, Object>> states = new java.util.ArrayList<>(); java.util.Set<dev.reuise.core.State> hydrationStates = new java.util.LinkedHashSet<>(getStyleStates()); hydrationStates.addAll(((dev.reuise.core.option.OptionStateTracker) getBaseComponentPart()).getRecordedOptionStates()); for (dev.reuise.core.State state : hydrationStates) { if (state == null) continue; java.util.Map<String, Object> stateValues = new java.util.LinkedHashMap<>(); if (((dev.reuise.core.option.OptionStateTracker) getBaseComponentPart()).hasRecordedOptionState("collapsed", state)) dev.reuise.web.core.hydration.ClientConfiguration.putStateDifferent(stateValues, "collapsed", ((dev.reuise.core.option.OptionStateTracker) getBaseComponentPart()).getRecordedOptionStateValue("collapsed", state), defaults, state); if (((dev.reuise.core.option.OptionStateTracker) getBaseComponentPart()).hasRecordedOptionState("minSize", state)) dev.reuise.web.core.hydration.ClientConfiguration.putStateDifferent(stateValues, "minSize", getMinSize(state), defaults, state); if (((dev.reuise.core.option.OptionStateTracker) getBaseComponentPart()).hasRecordedOptionState("maxSize", state)) dev.reuise.web.core.hydration.ClientConfiguration.putStateDifferent(stateValues, "maxSize", getMaxSize(state), defaults, state); if (((dev.reuise.core.option.OptionStateTracker) getBaseComponentPart()).hasRecordedOptionState("direction", state)) dev.reuise.web.core.hydration.ClientConfiguration.putStateDifferent(stateValues, "direction", getDirection(state), defaults, state); if (!stateValues.isEmpty()) states.add(dev.reuise.web.core.hydration.ClientConfiguration.state(state, stateValues)); };
+        return dev.reuise.web.core.hydration.ClientConfiguration.compact(values, states);
     }
 }

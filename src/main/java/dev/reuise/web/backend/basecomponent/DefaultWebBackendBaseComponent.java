@@ -1,11 +1,17 @@
 package dev.reuise.web.backend.basecomponent;
 import dev.reuise.core.ComponentUtils;
+import dev.reuise.core.CoreComponent;
+import dev.reuise.core.CoreComponentOptions;
 import dev.reuise.core.HtmlEscaper;
 import dev.reuise.core.LinkUrlResolverState;
 import dev.reuise.core.RootComponent;
 import dev.reuise.core.ScreenSizeValues;
 import dev.reuise.core.State;
+import dev.reuise.core.carousel.CoreCarousel;
+import dev.reuise.core.carousel.CoreCarouselCard;
 import dev.reuise.core.option.OptionApplicator;
+import dev.reuise.core.splitcontainer.CoreSplitContainer;
+import dev.reuise.core.splitcontainer.CoreSplitContainerPanel;
 import dev.reuise.web.backend.WebBackendComponentFactory;
 import dev.reuise.web.backend.WebBackendComponentType;
 import dev.reuise.web.backend.style.StyleDeduplicationRegistry;
@@ -48,9 +54,66 @@ public abstract class DefaultWebBackendBaseComponent<S extends DefaultWebBackend
         return uniqueStyleClass;
     }
 
+    public Boolean getHydrationOverride() {
+        return hydrate;
+    }
+
+    private boolean isCarouselContentDependency() {
+        CoreComponent parent = getComponent().getParent();
+        if ((!(parent instanceof CoreCarousel)) || (getComponent() instanceof CoreCarouselCard))
+            return false;
+
+        CoreCarousel carousel = ((CoreCarousel) (parent)).getComponent();
+        if ((carousel.getSlider() == null) || (!carousel.getSlider().getChildren().contains(getComponent())))
+            return false;
+
+        Object base = carousel.getBaseComponentPart();
+        return (base instanceof DefaultWebBackendBaseComponent) && (!Boolean.FALSE.equals(((DefaultWebBackendBaseComponent<?, ?>) (base)).getHydrationOverride()));
+    }
+
+    private boolean splitPanelDependency;
+
+    private void markSplitContainerPanels() {
+        if (!(getComponent() instanceof CoreSplitContainer))
+            return;
+
+        CoreSplitContainer split = ((CoreSplitContainer) (getComponent()));
+        boolean dependency = Boolean.TRUE.equals(split.isResizable()) && (!Boolean.FALSE.equals(hydrate));
+        for (CoreSplitContainerPanel panel : new CoreSplitContainerPanel[]{ split.getStartPanel(), split.getEndPanel() }) {
+            Object base = (panel == null) ? null : panel.getBaseComponentPart();
+            if (base instanceof DefaultWebBackendBaseComponent)
+                ((DefaultWebBackendBaseComponent<?, ?>) (base)).splitPanelDependency = dependency;
+
+        }
+    }
+
+    // Resizable split panels publish min/max size as data attributes, so they must be (config-free) islands.
+    private boolean isSplitContainerPanelDependency() {
+        return splitPanelDependency && (getComponent() instanceof CoreSplitContainerPanel);
+    }
+
     protected void writeStartTag(PrintWriter writer, HtmlWriterOptions.HtmlWriterStartTagOptions opts) {
+        markSplitContainerPanels();
         if (getComponent() instanceof ClientConfigurationSource) {
-            setAttribute(ClientConfiguration.ATTRIBUTE, HydrationJson.encode(((ClientConfigurationSource) (getComponent())).getClientConfiguration()));
+            ClientConfigurationSource source = ((ClientConfigurationSource) (getComponent()));
+            if (Boolean.FALSE.equals(hydrate))
+                setAttribute(ClientConfiguration.DISABLED_ATTRIBUTE, "false");
+            else
+                removeAttribute(ClientConfiguration.DISABLED_ATTRIBUTE);
+
+            if (Boolean.TRUE.equals(hydrate) || ((hydrate == null) && ((source.isClientHydrationRequired() || isCarouselContentDependency()) || isSplitContainerPanelDependency()))) {
+                source.synchronizeClientAttributes();
+                setAttribute(ClientConfiguration.TYPE_ATTRIBUTE, source.getClientConfigurationType());
+                Map<String, Object> configuration = source.getClientConfiguration();
+                if (configuration.isEmpty())
+                    removeAttribute(ClientConfiguration.ATTRIBUTE);
+                else
+                    setAttribute(ClientConfiguration.ATTRIBUTE, HydrationJson.encode(configuration));
+
+            } else {
+                removeAttribute(ClientConfiguration.TYPE_ATTRIBUTE);
+                removeAttribute(ClientConfiguration.ATTRIBUTE);
+            }
         }
         if (opts.isWriteStyleSheets())
             writeStyleSheets(writer);
@@ -274,6 +337,8 @@ public abstract class DefaultWebBackendBaseComponent<S extends DefaultWebBackend
         return self();
     }
 
+    protected Boolean hydrate;
+
     protected String id;
 
     protected String tooltip;
@@ -287,6 +352,8 @@ public abstract class DefaultWebBackendBaseComponent<S extends DefaultWebBackend
     protected Style inlineStyle;
 
     protected List<String> storeInElementOptions;
+
+    private static final Map<Class<?>, CoreComponentOptions> clientConfigurationDefaults = new java.util.concurrent.ConcurrentHashMap<>();
 
     protected DefaultWebBackendBaseComponent(O options) {
         super(options);
@@ -323,6 +390,12 @@ public abstract class DefaultWebBackendBaseComponent<S extends DefaultWebBackend
 
     public void applyOptions(O options, OptionApplicator applicator, Collection<State> states) {
         super.applyOptions(options, applicator, states);
+        WebBackendBaseComponentPart component = ((WebBackendBaseComponentPart) (options.getComponent()));
+        if (component == null)
+            System.out.println("component is null");
+
+        // Apply options for default state
+        applicator.add(options.getHydrateOption(), component::setHydrate);
     }
 
     public void onInitializeComponentType(RootComponent rootComponent) {
@@ -340,6 +413,17 @@ public abstract class DefaultWebBackendBaseComponent<S extends DefaultWebBackend
     @Override
     public WebBackendComponentFactory getComponentFactory() {
         return ((WebBackendComponentFactory) (super.getComponentFactory()));
+    }
+
+    @Override
+    public boolean isHydrate() {
+        return Boolean.TRUE.equals(hydrate);
+    }
+
+    @Override
+    public S setHydrate(Boolean hydrate) {
+        this.hydrate = hydrate;
+        return self();
     }
 
     @Override
@@ -380,9 +464,10 @@ public abstract class DefaultWebBackendBaseComponent<S extends DefaultWebBackend
         return attributes;
     }
 
+    // Implementation
     @Override
     public S setAttributes(Map<String, String> attributes) {
-        this.attributes = attributes;
+        this.attributes = (attributes == null) ? null : new LinkedHashMap<>(attributes);
         return self();
     }
 
@@ -612,24 +697,21 @@ public abstract class DefaultWebBackendBaseComponent<S extends DefaultWebBackend
         writer.write(String.format("</%s>", tagName));
     }
 
+    public String getClientConfigurationType() {
+        return "BaseComponent";
+    }
+
+    public boolean isClientHydrationRequired() {
+        return false;
+    }
+
+    public void synchronizeClientAttributes() {
+    }
+
     public Map<String, Object> getClientConfiguration() {
+        dev.reuise.core.CoreComponentOptions defaults = clientConfigurationDefaults.computeIfAbsent(getComponentFactory().getClass(), ignored -> getComponentFactory().createBaseComponentOptions());
         java.util.Map<String, Object> values = new java.util.LinkedHashMap<>();
-        values.put("tooltip", getTooltip());
-        values.put("contentEditable", isContentEditable());
-        if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getMargin())) values.put("margin", getMargin());
-        if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getMarginTop())) values.put("marginTop", getMarginTop());
-        if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getMarginRight())) values.put("marginRight", getMarginRight());
-        if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getMarginBottom())) values.put("marginBottom", getMarginBottom());
-        if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getMarginLeft())) values.put("marginLeft", getMarginLeft());
-        if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getWidth())) values.put("width", getWidth());
-        if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getMinWidth())) values.put("minWidth", getMinWidth());
-        if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getMaxWidth())) values.put("maxWidth", getMaxWidth());
-        if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getHeight())) values.put("height", getHeight());
-        if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getMinHeight())) values.put("minHeight", getMinHeight());
-        if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getMaxHeight())) values.put("maxHeight", getMaxHeight());
-        values.put("visible", isVisible());
-        values.put("enabled", isEnabled());
-        java.util.List<java.util.Map<String, Object>> states = new java.util.ArrayList<>(); for (dev.reuise.core.State state : getStyleStates()) { if (state == null) continue; java.util.Map<String, Object> stateValues = new java.util.LinkedHashMap<>(); if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getMargin(state))) stateValues.put("margin", getMargin(state)); if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getMarginTop(state))) stateValues.put("marginTop", getMarginTop(state)); if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getMarginRight(state))) stateValues.put("marginRight", getMarginRight(state)); if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getMarginBottom(state))) stateValues.put("marginBottom", getMarginBottom(state)); if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getMarginLeft(state))) stateValues.put("marginLeft", getMarginLeft(state)); if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getWidth(state))) stateValues.put("width", getWidth(state)); if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getMinWidth(state))) stateValues.put("minWidth", getMinWidth(state)); if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getMaxWidth(state))) stateValues.put("maxWidth", getMaxWidth(state)); if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getHeight(state))) stateValues.put("height", getHeight(state)); if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getMinHeight(state))) stateValues.put("minHeight", getMinHeight(state)); if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getMaxHeight(state))) stateValues.put("maxHeight", getMaxHeight(state)); stateValues.put("visible", isVisible(state)); if (!stateValues.isEmpty()) states.add(dev.reuise.web.core.hydration.ClientConfiguration.state(state, stateValues)); };
-        return dev.reuise.web.core.hydration.ClientConfiguration.snapshot("BaseComponent", values, states);
+        java.util.List<java.util.Map<String, Object>> states = new java.util.ArrayList<>(); java.util.Set<dev.reuise.core.State> hydrationStates = new java.util.LinkedHashSet<>(getStyleStates()); hydrationStates.addAll(((dev.reuise.core.option.OptionStateTracker) this).getRecordedOptionStates()); for (dev.reuise.core.State state : hydrationStates) { if (state == null) continue; java.util.Map<String, Object> stateValues = new java.util.LinkedHashMap<>(); if (!stateValues.isEmpty()) states.add(dev.reuise.web.core.hydration.ClientConfiguration.state(state, stateValues)); };
+        return dev.reuise.web.core.hydration.ClientConfiguration.compact(values, states);
     }
 }

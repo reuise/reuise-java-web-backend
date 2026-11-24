@@ -30,6 +30,7 @@ import java.util.function.Function;
 // Option: Value - CORE
 // Option: Size - CORE
 // Option: Children - CORE
+// Option: Hydrate - WEB_BACKEND
 // Option: Id - WEB
 // Option: TagName - WEB
 // Option: XmlNamespace - WEB
@@ -40,6 +41,7 @@ import java.util.function.Function;
 // Option: Data - WEB
 // Option: Style - WEB
 // Option: InlineStyle - WEB
+// Option: LinkLocale - WEB
 // Option: Rehydration - WEB
 // Option: ContentEditable - WEB
 // Option: StoreInElementOptions - WEB
@@ -287,6 +289,22 @@ public abstract class AbstractWebBackendFilterChipOptions<S extends AbstractWebB
     }
 
     @Override
+    public boolean isHydrate() {
+        return baseComponentPart.isHydrate();
+    }
+
+    @Override
+    public ComponentOption<Boolean> getHydrateOption() {
+        return baseComponentPart.getHydrateOption();
+    }
+
+    @Override
+    public S setHydrate(Boolean hydrate) {
+        this.baseComponentPart.setHydrate(hydrate);
+        return self();
+    }
+
+    @Override
     public String getId() {
         return baseComponentPart.getId();
     }
@@ -512,6 +530,22 @@ public abstract class AbstractWebBackendFilterChipOptions<S extends AbstractWebB
     @Override
     public S setInlineStyle(Style inlineStyle) {
         this.baseComponentPart.setInlineStyle(inlineStyle);
+        return self();
+    }
+
+    @Override
+    public String getLinkLocale() {
+        return baseComponentPart.getLinkLocale();
+    }
+
+    @Override
+    public ComponentOption<String> getLinkLocaleOption() {
+        return baseComponentPart.getLinkLocaleOption();
+    }
+
+    @Override
+    public S setLinkLocale(String linkLocale) {
+        this.baseComponentPart.setLinkLocale(linkLocale);
         return self();
     }
 

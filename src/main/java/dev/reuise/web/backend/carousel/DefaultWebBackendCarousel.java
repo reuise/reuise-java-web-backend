@@ -38,6 +38,7 @@ import java.util.Set;
 // Option: Inset - CORE
 // Option: BackdropFilter - CORE
 // Option: Children - CORE
+// Option: Hydrate - WEB_BACKEND
 // Option: Id - WEB
 // Option: TagName - WEB
 // Option: XmlNamespace - WEB
@@ -48,6 +49,7 @@ import java.util.Set;
 // Option: Data - WEB
 // Option: Style - WEB
 // Option: InlineStyle - WEB
+// Option: LinkLocale - WEB
 // Option: Rehydration - WEB
 // Option: ContentEditable - WEB
 // Option: StoreInElementOptions - WEB
@@ -117,6 +119,8 @@ public abstract class DefaultWebBackendCarousel<S extends DefaultWebBackendCarou
     protected final WebBackendParentComponentPart parentComponentPart;
 
     protected final WebBackendBaseComponentPart baseComponentPart;
+
+    private static final Map<Class<?>, CoreComponentOptions> clientConfigurationDefaults = new java.util.concurrent.ConcurrentHashMap<>();
 
     protected DefaultWebBackendCarousel(O options) {
         super(options);
@@ -227,6 +231,17 @@ public abstract class DefaultWebBackendCarousel<S extends DefaultWebBackendCarou
 
     public WebBackendParentComponentPart getParentComponentPart() {
         return parentComponentPart;
+    }
+
+    @Override
+    public boolean isHydrate() {
+        return baseComponentPart.isHydrate();
+    }
+
+    @Override
+    public S setHydrate(Boolean hydrate) {
+        this.baseComponentPart.setHydrate(hydrate);
+        return self();
     }
 
     @Override
@@ -493,52 +508,44 @@ public abstract class DefaultWebBackendCarousel<S extends DefaultWebBackendCarou
         writeEndTag(writer);
     }
 
+    public String getClientConfigurationType() {
+        return "Carousel";
+    }
+
+    public boolean isClientHydrationRequired() {
+        return true;
+    }
+
+    public void synchronizeClientAttributes() {
+        dev.reuise.core.CoreComponentOptions defaults = clientConfigurationDefaults.computeIfAbsent(getComponentFactory().getClass(), ignored -> getComponentFactory().createCarouselOptions());
+        Object value0 = getActiveIndex(); if (value0 == null) removeAttribute("data-activeindex"); else if (!java.util.Objects.equals(value0, defaults.getOptionValue("activeIndex")) || getAttribute("data-activeindex") != null) setData("activeIndex", value0.toString());;
+        Object value1 = getDefaultActiveIndex(); if (value1 == null) removeAttribute("data-defaultactiveindex"); else if (!java.util.Objects.equals(value1, defaults.getOptionValue("defaultActiveIndex")) || getAttribute("data-defaultactiveindex") != null) setData("defaultActiveIndex", value1.toString());;
+        Object value2 = getGroupSize(); if (value2 == null) removeAttribute("data-groupsize"); else if (!java.util.Objects.equals(value2, defaults.getOptionValue("groupSize")) || getAttribute("data-groupsize") != null) setData("groupSize", value2.toString());;
+        Object value3 = getAlign(); if (value3 == null) removeAttribute("data-align"); else if (!java.util.Objects.equals(value3, defaults.getOptionValue("align")) || getAttribute("data-align") != null) setData("align", value3.toString());;
+        Object value4 = isWhitespace(); if (value4 == null) removeAttribute("data-whitespace"); else if (!java.util.Objects.equals(value4, Boolean.TRUE.equals(defaults.getOptionValue("whitespace"))) || getAttribute("data-whitespace") != null) setData("whitespace", value4.toString());;
+        Object value5 = isCircular(); if (value5 == null) removeAttribute("data-circular"); else if (!java.util.Objects.equals(value5, Boolean.TRUE.equals(defaults.getOptionValue("circular"))) || getAttribute("data-circular") != null) setData("circular", value5.toString());;
+        Object value6 = isDraggable(); if (value6 == null) removeAttribute("data-draggable"); else if (!java.util.Objects.equals(value6, Boolean.TRUE.equals(defaults.getOptionValue("draggable"))) || getAttribute("data-draggable") != null) setData("draggable", value6.toString());;
+        Object value7 = isAutoplay(); if (value7 == null) removeAttribute("data-autoplay"); else if (!java.util.Objects.equals(value7, Boolean.TRUE.equals(defaults.getOptionValue("autoplay"))) || getAttribute("data-autoplay") != null) setData("autoplay", value7.toString());;
+        Object value8 = getAutoplayInterval(); if (value8 == null) removeAttribute("data-autoplayinterval"); else if (!java.util.Objects.equals(value8, defaults.getOptionValue("autoplayInterval")) || getAttribute("data-autoplayinterval") != null) setData("autoplayInterval", value8.toString());;
+        Object value9 = isPaused(); if (value9 == null) removeAttribute("data-paused"); else if (!java.util.Objects.equals(value9, Boolean.TRUE.equals(defaults.getOptionValue("paused"))) || getAttribute("data-paused") != null) setData("paused", value9.toString());;
+        Object value10 = getTransitionMillis(); if (value10 == null) removeAttribute("data-transitionmillis"); else if (!java.util.Objects.equals(value10, defaults.getOptionValue("transitionMillis")) || getAttribute("data-transitionmillis") != null) setData("transitionMillis", value10.toString());;
+        Object value11 = isShowNavigation(); if (value11 == null) removeAttribute("data-shownavigation"); else if (!java.util.Objects.equals(value11, Boolean.TRUE.equals(defaults.getOptionValue("showNavigation"))) || getAttribute("data-shownavigation") != null) setData("showNavigation", value11.toString());;
+        Object value12 = isShowIndicators(); if (value12 == null) removeAttribute("data-showindicators"); else if (!java.util.Objects.equals(value12, Boolean.TRUE.equals(defaults.getOptionValue("showIndicators"))) || getAttribute("data-showindicators") != null) setData("showIndicators", value12.toString());;
+        Object value13 = getActiveDotColor(); if (value13 == null) removeAttribute("data-activedotcolor"); else if (!java.util.Objects.equals(value13, defaults.getOptionValue("activeDotColor")) || getAttribute("data-activedotcolor") != null) setData("activeDotColor", value13.toString());;
+        Object value14 = getGap(); if (value14 == null) removeAttribute("data-gap"); else if (!java.util.Objects.equals(value14, defaults.getOptionValue("gap")) || getAttribute("data-gap") != null) setData("gap", value14.toString());;
+        Object value15 = getLabel(); if (value15 == null) removeAttribute("data-label"); else if (!java.util.Objects.equals(value15, defaults.getOptionValue("label")) || getAttribute("data-label") != null) setData("label", value15.toString());;
+        Object value16 = getPreviousLabel(); if (value16 == null) removeAttribute("data-previouslabel"); else if (!java.util.Objects.equals(value16, defaults.getOptionValue("previousLabel")) || getAttribute("data-previouslabel") != null) setData("previousLabel", value16.toString());;
+        Object value17 = getNextLabel(); if (value17 == null) removeAttribute("data-nextlabel"); else if (!java.util.Objects.equals(value17, defaults.getOptionValue("nextLabel")) || getAttribute("data-nextlabel") != null) setData("nextLabel", value17.toString());;
+        Object value18 = getPlayLabel(); if (value18 == null) removeAttribute("data-playlabel"); else if (!java.util.Objects.equals(value18, defaults.getOptionValue("playLabel")) || getAttribute("data-playlabel") != null) setData("playLabel", value18.toString());;
+        Object value19 = getPauseLabel(); if (value19 == null) removeAttribute("data-pauselabel"); else if (!java.util.Objects.equals(value19, defaults.getOptionValue("pauseLabel")) || getAttribute("data-pauselabel") != null) setData("pauseLabel", value19.toString());;
+        Object value20 = getPageLabel(); if (value20 == null) removeAttribute("data-pagelabel"); else if (!java.util.Objects.equals(value20, defaults.getOptionValue("pageLabel")) || getAttribute("data-pagelabel") != null) setData("pageLabel", value20.toString());;
+    }
+
     public Map<String, Object> getClientConfiguration() {
+        dev.reuise.core.CoreComponentOptions defaults = clientConfigurationDefaults.computeIfAbsent(getComponentFactory().getClass(), ignored -> getComponentFactory().createCarouselOptions());
         java.util.Map<String, Object> values = new java.util.LinkedHashMap<>();
-        values.put("tooltip", getTooltip());
-        values.put("contentEditable", isContentEditable());
-        if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getMargin())) values.put("margin", getMargin());
-        if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getMarginTop())) values.put("marginTop", getMarginTop());
-        if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getMarginRight())) values.put("marginRight", getMarginRight());
-        if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getMarginBottom())) values.put("marginBottom", getMarginBottom());
-        if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getMarginLeft())) values.put("marginLeft", getMarginLeft());
-        if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getWidth())) values.put("width", getWidth());
-        if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getMinWidth())) values.put("minWidth", getMinWidth());
-        if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getMaxWidth())) values.put("maxWidth", getMaxWidth());
-        if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getHeight())) values.put("height", getHeight());
-        if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getMinHeight())) values.put("minHeight", getMinHeight());
-        if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getMaxHeight())) values.put("maxHeight", getMaxHeight());
-        values.put("visible", isVisible());
-        values.put("enabled", isEnabled());
-        if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getPadding())) values.put("padding", getPadding());
-        if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getPaddingTop())) values.put("paddingTop", getPaddingTop());
-        if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getPaddingRight())) values.put("paddingRight", getPaddingRight());
-        if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getPaddingBottom())) values.put("paddingBottom", getPaddingBottom());
-        if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getPaddingLeft())) values.put("paddingLeft", getPaddingLeft());
-        values.put("position", getPosition());
-        if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getInset())) values.put("inset", getInset());
-        values.put("activeIndex", getActiveIndex());
-        values.put("defaultActiveIndex", getDefaultActiveIndex());
-        values.put("groupSize", getGroupSize());
-        values.put("align", getAlign());
-        values.put("whitespace", isWhitespace());
-        values.put("circular", isCircular());
-        values.put("draggable", isDraggable());
-        values.put("autoplay", isAutoplay());
-        values.put("autoplayInterval", getAutoplayInterval());
-        values.put("paused", isPaused());
-        values.put("transitionMillis", getTransitionMillis());
-        values.put("showNavigation", isShowNavigation());
-        values.put("showIndicators", isShowIndicators());
-        values.put("activeDotColor", getActiveDotColor());
-        values.put("gap", getGap());
-        values.put("label", getLabel());
-        values.put("previousLabel", getPreviousLabel());
-        values.put("nextLabel", getNextLabel());
-        values.put("playLabel", getPlayLabel());
-        values.put("pauseLabel", getPauseLabel());
-        values.put("pageLabel", getPageLabel());
-        java.util.List<java.util.Map<String, Object>> states = new java.util.ArrayList<>(); for (dev.reuise.core.State state : getStyleStates()) { if (state == null) continue; java.util.Map<String, Object> stateValues = new java.util.LinkedHashMap<>(); if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getMargin(state))) stateValues.put("margin", getMargin(state)); if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getMarginTop(state))) stateValues.put("marginTop", getMarginTop(state)); if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getMarginRight(state))) stateValues.put("marginRight", getMarginRight(state)); if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getMarginBottom(state))) stateValues.put("marginBottom", getMarginBottom(state)); if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getMarginLeft(state))) stateValues.put("marginLeft", getMarginLeft(state)); if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getWidth(state))) stateValues.put("width", getWidth(state)); if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getMinWidth(state))) stateValues.put("minWidth", getMinWidth(state)); if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getMaxWidth(state))) stateValues.put("maxWidth", getMaxWidth(state)); if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getHeight(state))) stateValues.put("height", getHeight(state)); if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getMinHeight(state))) stateValues.put("minHeight", getMinHeight(state)); if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getMaxHeight(state))) stateValues.put("maxHeight", getMaxHeight(state)); stateValues.put("visible", isVisible(state)); if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getPadding(state))) stateValues.put("padding", getPadding(state)); if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getPaddingTop(state))) stateValues.put("paddingTop", getPaddingTop(state)); if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getPaddingRight(state))) stateValues.put("paddingRight", getPaddingRight(state)); if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getPaddingBottom(state))) stateValues.put("paddingBottom", getPaddingBottom(state)); if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getPaddingLeft(state))) stateValues.put("paddingLeft", getPaddingLeft(state)); stateValues.put("position", getPosition(state)); if (dev.reuise.web.core.hydration.ClientConfiguration.isScalar(getInset(state))) stateValues.put("inset", getInset(state)); if (!stateValues.isEmpty()) states.add(dev.reuise.web.core.hydration.ClientConfiguration.state(state, stateValues)); };
-        return dev.reuise.web.core.hydration.ClientConfiguration.snapshot("Carousel", values, states);
+        if (getAnimation() != null) values.put("animation", dev.reuise.web.core.hydration.ClientConfiguration.encodeAnimation(getAnimation()));
+        java.util.List<java.util.Map<String, Object>> states = new java.util.ArrayList<>(); java.util.Set<dev.reuise.core.State> hydrationStates = new java.util.LinkedHashSet<>(getStyleStates()); hydrationStates.addAll(((dev.reuise.core.option.OptionStateTracker) getBaseComponentPart()).getRecordedOptionStates()); for (dev.reuise.core.State state : hydrationStates) { if (state == null) continue; java.util.Map<String, Object> stateValues = new java.util.LinkedHashMap<>(); if (!stateValues.isEmpty()) states.add(dev.reuise.web.core.hydration.ClientConfiguration.state(state, stateValues)); };
+        return dev.reuise.web.core.hydration.ClientConfiguration.compact(values, states);
     }
 }

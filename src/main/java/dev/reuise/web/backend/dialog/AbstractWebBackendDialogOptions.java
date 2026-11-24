@@ -41,6 +41,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
 // Option: Children - CORE
+// Option: Hydrate - WEB_BACKEND
 // Option: Id - WEB
 // Option: TagName - WEB
 // Option: XmlNamespace - WEB
@@ -51,6 +52,7 @@ import java.util.function.Function;
 // Option: Data - WEB
 // Option: Style - WEB
 // Option: InlineStyle - WEB
+// Option: LinkLocale - WEB
 // Option: Rehydration - WEB
 // Option: ContentEditable - WEB
 // Option: StoreInElementOptions - WEB
@@ -177,6 +179,22 @@ public abstract class AbstractWebBackendDialogOptions<S extends AbstractWebBacke
 
     public <T> void setDefaultOption(String option, T value, State state, boolean force) {
         baseComponentPart.setDefaultOption(option, value, state, force);
+    }
+
+    @Override
+    public boolean isHydrate() {
+        return baseComponentPart.isHydrate();
+    }
+
+    @Override
+    public ComponentOption<Boolean> getHydrateOption() {
+        return baseComponentPart.getHydrateOption();
+    }
+
+    @Override
+    public S setHydrate(Boolean hydrate) {
+        this.baseComponentPart.setHydrate(hydrate);
+        return self();
     }
 
     @Override
@@ -405,6 +423,22 @@ public abstract class AbstractWebBackendDialogOptions<S extends AbstractWebBacke
     @Override
     public S setInlineStyle(Style inlineStyle) {
         this.baseComponentPart.setInlineStyle(inlineStyle);
+        return self();
+    }
+
+    @Override
+    public String getLinkLocale() {
+        return baseComponentPart.getLinkLocale();
+    }
+
+    @Override
+    public ComponentOption<String> getLinkLocaleOption() {
+        return baseComponentPart.getLinkLocaleOption();
+    }
+
+    @Override
+    public S setLinkLocale(String linkLocale) {
+        this.baseComponentPart.setLinkLocale(linkLocale);
         return self();
     }
 

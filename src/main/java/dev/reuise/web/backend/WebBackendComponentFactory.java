@@ -66,6 +66,7 @@ import dev.reuise.core.navigation.CoreNavigationTreeGroupOptions;
 import dev.reuise.core.navigation.CoreNavigationTreeLinkOptions;
 import dev.reuise.core.navigation.CoreNavigationTreeOptions;
 import dev.reuise.core.overflow.CoreOverflowBarOptions;
+import dev.reuise.core.pageheader.CorePageHeaderOptions;
 import dev.reuise.core.parentcomponent.CoreParentComponentPartOptions;
 import dev.reuise.core.progressindicator.CoreProgressIndicatorOptions;
 import dev.reuise.core.regionselector.CoreRegionSelectorOptions;
@@ -257,6 +258,8 @@ import dev.reuise.web.backend.navigation.WebBackendNavigationTreeLinkOptions;
 import dev.reuise.web.backend.navigation.WebBackendNavigationTreeOptions;
 import dev.reuise.web.backend.overflow.WebBackendOverflowBar;
 import dev.reuise.web.backend.overflow.WebBackendOverflowBarOptions;
+import dev.reuise.web.backend.pageheader.WebBackendPageHeader;
+import dev.reuise.web.backend.pageheader.WebBackendPageHeaderOptions;
 import dev.reuise.web.backend.parentcomponent.WebBackendParentComponent;
 import dev.reuise.web.backend.parentcomponent.WebBackendParentComponentOptions;
 import dev.reuise.web.backend.progressindicator.WebBackendProgressIndicator;
@@ -360,473 +363,477 @@ public interface WebBackendComponentFactory extends WebComponentFactory {
 
     WebBackendCarouselCardOptions createCarouselCardOptions();
 
-    WebBackendScriptComponent createScriptComponent(WebScriptComponentOptions options);
+    WebBackendTableFooter createTableFooter(CoreTableFooterOptions options);
 
-    WebBackendScriptComponentOptions createScriptComponentOptions();
-
-    WebBackendMediaPlayer createMediaPlayer(CoreMediaPlayerOptions options);
-
-    WebBackendMediaPlayerOptions createMediaPlayerOptions();
-
-    WebBackendButton createButton(CoreButtonOptions options);
-
-    WebBackendButtonOptions createButtonOptions();
-
-    WebBackendMenuButton createMenuButton(CoreMenuButtonOptions options);
-
-    WebBackendMenuButtonOptions createMenuButtonOptions();
-
-    WebBackendLabel createLabel(CoreLabelOptions options);
-
-    WebBackendLabelOptions createLabelOptions();
-
-    WebBackendTableHeaderRow createTableHeaderRow(CoreTableHeaderRowOptions options);
-
-    WebBackendTableHeaderRowOptions createTableHeaderRowOptions();
-
-    WebBackendNavigationTree createNavigationTree(CoreNavigationTreeOptions options);
-
-    WebBackendNavigationTreeOptions createNavigationTreeOptions();
-
-    WebBackendIcon createIcon(CoreIconOptions options);
-
-    WebBackendIconOptions createIconOptions();
-
-    WebBackendChipField createChipField(CoreChipFieldOptions options);
-
-    WebBackendChipFieldOptions createChipFieldOptions();
-
-    WebBackendMenu createMenu(CoreMenuOptions options);
-
-    WebBackendMenuOptions createMenuOptions();
-
-    WebBackendSvgPath createSvgPath(WebSvgPathOptions options);
-
-    WebBackendSvgPathOptions createSvgPathOptions();
-
-    WebBackendSheetRouteLayout createSheetRouteLayout(WebSheetRouteLayoutOptions options);
-
-    WebBackendSheetRouteLayoutOptions createSheetRouteLayoutOptions();
-
-    WebBackendScrollableContainerScrollArea createScrollableContainerScrollArea(CoreScrollableContainerScrollAreaOptions options);
-
-    WebBackendScrollableContainerScrollAreaOptions createScrollableContainerScrollAreaOptions();
-
-    WebBackendDocument createDocument(WebDocumentOptions options);
-
-    WebBackendDocumentOptions createDocumentOptions();
-
-    WebBackendContainer createContainer(CoreContainerOptions options);
-
-    WebBackendContainerOptions createContainerOptions();
-
-    WebBackendCurrencySelector createCurrencySelector(CoreCurrencySelectorOptions options);
-
-    WebBackendCurrencySelectorOptions createCurrencySelectorOptions();
-
-    WebBackendBottomAppBar createBottomAppBar(CoreBottomAppBarOptions options);
-
-    WebBackendBottomAppBarOptions createBottomAppBarOptions();
-
-    WebBackendSearchField createSearchField(CoreSearchFieldOptions options);
-
-    WebBackendSearchFieldOptions createSearchFieldOptions();
-
-    WebBackendSlideContainerEdge createSlideContainerEdge(CoreSlideContainerEdgeOptions options);
-
-    WebBackendSlideContainerEdgeOptions createSlideContainerEdgeOptions();
-
-    WebBackendListView createListView(CoreListViewOptions options);
-
-    WebBackendListViewOptions createListViewOptions();
-
-    WebBackendSvgGroup createSvgGroup(WebSvgGroupOptions options);
-
-    WebBackendSvgGroupOptions createSvgGroupOptions();
-
-    WebBackendSkeleton createSkeleton(CoreSkeletonOptions options);
-
-    WebBackendSkeletonOptions createSkeletonOptions();
-
-    WebBackendIconLabel createIconLabel(CoreIconLabelOptions options);
-
-    WebBackendIconLabelOptions createIconLabelOptions();
-
-    WebBackendLineBreak createLineBreak(CoreLineBreakOptions options);
-
-    WebBackendLineBreakOptions createLineBreakOptions();
-
-    WebBackendFlexContainer createFlexContainer(CoreFlexContainerOptions options);
-
-    WebBackendFlexContainerOptions createFlexContainerOptions();
-
-    WebBackendListItem createListItem(CoreListItemOptions options);
-
-    WebBackendListItemOptions createListItemOptions();
-
-    WebBackendNavigationTreeLink createNavigationTreeLink(CoreNavigationTreeLinkOptions options);
-
-    WebBackendNavigationTreeLinkOptions createNavigationTreeLinkOptions();
-
-    WebBackendFloatingActionButton createFloatingActionButton(CoreFloatingActionButtonOptions options);
-
-    WebBackendFloatingActionButtonOptions createFloatingActionButtonOptions();
-
-    WebBackendAudioPlayer createAudioPlayer(CoreAudioPlayerOptions options);
-
-    WebBackendAudioPlayerOptions createAudioPlayerOptions();
-
-    WebBackendTableColumnGroup createTableColumnGroup(CoreTableColumnGroupOptions options);
-
-    WebBackendTableColumnGroupOptions createTableColumnGroupOptions();
-
-    WebBackendCardGrid createCardGrid(CoreCardGridOptions options);
-
-    WebBackendCardGridOptions createCardGridOptions();
-
-    WebBackendCarousel createCarousel(CoreCarouselOptions options);
-
-    WebBackendCarouselOptions createCarouselOptions();
-
-    WebBackendRegionSelector createRegionSelector(CoreRegionSelectorOptions options);
-
-    WebBackendRegionSelectorOptions createRegionSelectorOptions();
-
-    WebBackendDialog createDialog(CoreDialogOptions options);
-
-    WebBackendDialogOptions createDialogOptions();
-
-    WebBackendSvgRect createSvgRect(WebSvgRectOptions options);
-
-    WebBackendSvgRectOptions createSvgRectOptions();
-
-    WebBackendSplitContainer createSplitContainer(CoreSplitContainerOptions options);
-
-    WebBackendSplitContainerOptions createSplitContainerOptions();
-
-    WebBackendTableHeader createTableHeader(CoreTableHeaderOptions options);
-
-    WebBackendTableHeaderOptions createTableHeaderOptions();
-
-    WebBackendTextBlock createTextBlock(CoreTextBlockOptions options);
-
-    WebBackendTextBlockOptions createTextBlockOptions();
-
-    WebBackendMessageDialog createMessageDialog(CoreMessageDialogOptions options);
-
-    WebBackendMessageDialogOptions createMessageDialogOptions();
-
-    WebBackendInlineText createInlineText(CoreInlineTextOptions options);
-
-    WebBackendInlineTextOptions createInlineTextOptions();
-
-    WebBackendTabBar createTabBar(CoreTabBarOptions options);
-
-    WebBackendTabBarOptions createTabBarOptions();
-
-    WebBackendOverflowBar createOverflowBar(CoreOverflowBarOptions options);
-
-    WebBackendOverflowBarOptions createOverflowBarOptions();
-
-    WebBackendSurface createSurface(CoreSurfaceOptions options);
-
-    WebBackendSurfaceOptions createSurfaceOptions();
-
-    WebBackendCheckbox createCheckbox(CoreCheckboxOptions options);
-
-    WebBackendCheckboxOptions createCheckboxOptions();
-
-    WebBackendRouteLayout createRouteLayout(WebRouteLayoutOptions options);
-
-    WebBackendRouteLayoutOptions createRouteLayoutOptions();
-
-    WebBackendImage createImage(CoreImageOptions options);
-
-    WebBackendImageOptions createImageOptions();
-
-    WebBackendTab createTab(CoreTabOptions options);
-
-    WebBackendTabOptions createTabOptions();
-
-    WebBackendBadge createBadge(CoreBadgeOptions options);
-
-    WebBackendBadgeOptions createBadgeOptions();
-
-    WebBackendFieldSet createFieldSet(CoreFieldSetOptions options);
-
-    WebBackendFieldSetOptions createFieldSetOptions();
-
-    WebBackendMenuButtonItem createMenuButtonItem(CoreMenuButtonItemOptions options);
-
-    WebBackendMenuButtonItemOptions createMenuButtonItemOptions();
-
-    WebBackendColumnLayout createColumnLayout(CoreColumnLayoutOptions options);
-
-    WebBackendColumnLayoutOptions createColumnLayoutOptions();
-
-    WebBackendTableColumn createTableColumn(CoreTableColumnOptions options);
-
-    WebBackendTableColumnOptions createTableColumnOptions();
-
-    WebBackendFilePicker createFilePicker(WebFilePickerOptions options);
-
-    WebBackendFilePickerOptions createFilePickerOptions();
-
-    WebBackendAppLayoutBody createAppLayoutBody(CoreAppLayoutBodyOptions options);
-
-    WebBackendAppLayoutBodyOptions createAppLayoutBodyOptions();
-
-    WebBackendBasicList createBasicList(CoreBasicListOptions options);
-
-    WebBackendBasicListOptions createBasicListOptions();
-
-    WebBackendBasicCheckbox createBasicCheckbox(CoreBasicCheckboxOptions options);
-
-    WebBackendBasicCheckboxOptions createBasicCheckboxOptions();
-
-    WebBackendParentComponent createParentComponent(CoreParentComponentPartOptions options);
-
-    WebBackendParentComponentOptions createParentComponentOptions();
-
-    WebBackendScrollableContainer createScrollableContainer(CoreScrollableContainerOptions options);
-
-    WebBackendScrollableContainerOptions createScrollableContainerOptions();
-
-    WebBackendProgressIndicator createProgressIndicator(CoreProgressIndicatorOptions options);
-
-    WebBackendProgressIndicatorOptions createProgressIndicatorOptions();
-
-    WebBackendFilterChip createFilterChip(CoreFilterChipOptions options);
-
-    WebBackendFilterChipOptions createFilterChipOptions();
-
-    WebBackendHeading createHeading(CoreHeadingOptions options);
-
-    WebBackendHeadingOptions createHeadingOptions();
-
-    WebBackendIconButton createIconButton(CoreIconButtonOptions options);
-
-    WebBackendIconButtonOptions createIconButtonOptions();
-
-    WebBackendMenuItem createMenuItem(CoreMenuItemOptions options);
-
-    WebBackendMenuItemOptions createMenuItemOptions();
-
-    WebBackendNavigationTreeGroup createNavigationTreeGroup(CoreNavigationTreeGroupOptions options);
-
-    WebBackendNavigationTreeGroupOptions createNavigationTreeGroupOptions();
-
-    WebBackendCard createCard(CoreCardOptions options);
-
-    WebBackendCardOptions createCardOptions();
-
-    WebBackendAvatar createAvatar(CoreAvatarOptions options);
-
-    WebBackendAvatarOptions createAvatarOptions();
-
-    WebBackendDivider createDivider(CoreDividerOptions options);
-
-    WebBackendDividerOptions createDividerOptions();
-
-    WebBackendAccordionItem createAccordionItem(CoreAccordionItemOptions options);
-
-    WebBackendAccordionItemOptions createAccordionItemOptions();
+    WebBackendTableFooterOptions createTableFooterOptions();
 
     WebBackendSvgText createSvgText(WebSvgTextOptions options);
 
     WebBackendSvgTextOptions createSvgTextOptions();
 
-    WebBackendAccordion createAccordion(CoreAccordionOptions options);
+    WebBackendTab createTab(CoreTabOptions options);
 
-    WebBackendAccordionOptions createAccordionOptions();
+    WebBackendTabOptions createTabOptions();
 
-    WebBackendChatBox createChatBox(CoreChatBoxOptions options);
+    WebBackendButton createButton(CoreButtonOptions options);
 
-    WebBackendChatBoxOptions createChatBoxOptions();
+    WebBackendButtonOptions createButtonOptions();
 
-    WebBackendSheetView createSheetView(CoreSheetViewOptions options);
+    WebBackendLabel createLabel(CoreLabelOptions options);
 
-    WebBackendSheetViewOptions createSheetViewOptions();
-
-    WebBackendParagraph createParagraph(CoreParagraphOptions options);
-
-    WebBackendParagraphOptions createParagraphOptions();
-
-    WebBackendSelectMenu createSelectMenu(CoreSelectMenuOptions options);
-
-    WebBackendSelectMenuOptions createSelectMenuOptions();
-
-    WebBackendTableCell createTableCell(CoreTableCellOptions options);
-
-    WebBackendTableCellOptions createTableCellOptions();
-
-    WebBackendTextTrack createTextTrack(CoreTextTrackOptions options);
-
-    WebBackendTextTrackOptions createTextTrackOptions();
+    WebBackendLabelOptions createLabelOptions();
 
     WebBackendTextField createTextField(CoreTextFieldOptions options);
 
     WebBackendTextFieldOptions createTextFieldOptions();
 
-    WebBackendTable createTable(CoreTableOptions options);
+    WebBackendTableCell createTableCell(CoreTableCellOptions options);
 
-    WebBackendTableOptions createTableOptions();
+    WebBackendTableCellOptions createTableCellOptions();
 
-    WebBackendFloatingPanel createFloatingPanel(CoreFloatingPanelOptions options);
+    WebBackendAccordion createAccordion(CoreAccordionOptions options);
 
-    WebBackendFloatingPanelOptions createFloatingPanelOptions();
+    WebBackendAccordionOptions createAccordionOptions();
 
-    WebBackendNavigationLink createNavigationLink(CoreNavigationLinkOptions options);
+    WebBackendSlideContainerEdge createSlideContainerEdge(CoreSlideContainerEdgeOptions options);
 
-    WebBackendNavigationLinkOptions createNavigationLinkOptions();
-
-    WebBackendTableBody createTableBody(CoreTableBodyOptions options);
-
-    WebBackendTableBodyOptions createTableBodyOptions();
-
-    WebBackendTopAppBar createTopAppBar(CoreTopAppBarOptions options);
-
-    WebBackendTopAppBarOptions createTopAppBarOptions();
-
-    WebBackendTableFooter createTableFooter(CoreTableFooterOptions options);
-
-    WebBackendTableFooterOptions createTableFooterOptions();
-
-    WebBackendSvgImage createSvgImage(WebSvgImageOptions options);
-
-    WebBackendSvgImageOptions createSvgImageOptions();
-
-    WebBackendSheetLayout createSheetLayout(CoreSheetLayoutOptions options);
-
-    WebBackendSheetLayoutOptions createSheetLayoutOptions();
-
-    WebBackendLink createLink(CoreLinkOptions options);
-
-    WebBackendLinkOptions createLinkOptions();
-
-    WebBackendTableHeaderCell createTableHeaderCell(CoreTableHeaderCellOptions options);
-
-    WebBackendTableHeaderCellOptions createTableHeaderCellOptions();
-
-    WebBackendRotatingText createRotatingText(CoreRotatingTextOptions options);
-
-    WebBackendRotatingTextOptions createRotatingTextOptions();
-
-    WebBackendBaseComponent createBaseComponent(CoreBaseComponentPartOptions options);
-
-    WebBackendBaseComponentOptions createBaseComponentOptions();
-
-    WebBackendDropZone createDropZone(CoreDropZoneOptions options);
-
-    WebBackendDropZoneOptions createDropZoneOptions();
-
-    WebBackendDrawer createDrawer(CoreDrawerOptions options);
-
-    WebBackendDrawerOptions createDrawerOptions();
-
-    WebBackendAppLayout createAppLayout(CoreAppLayoutOptions options);
-
-    WebBackendAppLayoutOptions createAppLayoutOptions();
-
-    WebBackendScrollableContainerEdge createScrollableContainerEdge(CoreScrollableContainerEdgeOptions options);
-
-    WebBackendScrollableContainerEdgeOptions createScrollableContainerEdgeOptions();
-
-    WebBackendSplitContainerDivider createSplitContainerDivider(CoreSplitContainerDividerOptions options);
-
-    WebBackendSplitContainerDividerOptions createSplitContainerDividerOptions();
-
-    WebBackendBanner createBanner(CoreBannerOptions options);
-
-    WebBackendBannerOptions createBannerOptions();
-
-    WebBackendVideoPlayer createVideoPlayer(CoreVideoPlayerOptions options);
-
-    WebBackendVideoPlayerOptions createVideoPlayerOptions();
-
-    WebBackendCheckboxTableCell createCheckboxTableCell(CoreCheckboxTableCellOptions options);
-
-    WebBackendCheckboxTableCellOptions createCheckboxTableCellOptions();
-
-    WebBackendSlideContainer createSlideContainer(CoreSlideContainerOptions options);
-
-    WebBackendSlideContainerOptions createSlideContainerOptions();
-
-    WebBackendMenuDivider createMenuDivider(CoreMenuDividerOptions options);
-
-    WebBackendMenuDividerOptions createMenuDividerOptions();
-
-    WebBackendCheckboxTableColumn createCheckboxTableColumn(CoreCheckboxTableColumnOptions options);
-
-    WebBackendCheckboxTableColumnOptions createCheckboxTableColumnOptions();
-
-    WebBackendSplitContainerPanel createSplitContainerPanel(CoreSplitContainerPanelOptions options);
-
-    WebBackendSplitContainerPanelOptions createSplitContainerPanelOptions();
-
-    WebBackendText createText(CoreTextOptions options);
-
-    WebBackendTextOptions createTextOptions();
-
-    WebBackendBasicListItem createBasicListItem(CoreBasicListItemOptions options);
-
-    WebBackendBasicListItemOptions createBasicListItemOptions();
-
-    WebBackendTableRow createTableRow(CoreTableRowOptions options);
-
-    WebBackendTableRowOptions createTableRowOptions();
-
-    WebBackendRowLayout createRowLayout(CoreRowLayoutOptions options);
-
-    WebBackendRowLayoutOptions createRowLayoutOptions();
-
-    WebBackendChip createChip(CoreChipOptions options);
-
-    WebBackendChipOptions createChipOptions();
-
-    WebBackendMultiEmailAddressField createMultiEmailAddressField(CoreMultiEmailAddressFieldOptions options);
-
-    WebBackendMultiEmailAddressFieldOptions createMultiEmailAddressFieldOptions();
+    WebBackendSlideContainerEdgeOptions createSlideContainerEdgeOptions();
 
     WebBackendSegmentedTextField createSegmentedTextField(CoreSegmentedTextFieldOptions options);
 
     WebBackendSegmentedTextFieldOptions createSegmentedTextFieldOptions();
 
-    WebBackendPasswordField createPasswordField(CorePasswordFieldOptions options);
+    WebBackendListView createListView(CoreListViewOptions options);
 
-    WebBackendPasswordFieldOptions createPasswordFieldOptions();
+    WebBackendListViewOptions createListViewOptions();
 
-    WebBackendDocumentBody createDocumentBody(WebDocumentBodyOptions options);
+    WebBackendSvg createSvg(WebSvgOptions options);
 
-    WebBackendDocumentBodyOptions createDocumentBodyOptions();
+    WebBackendSvgOptions createSvgOptions();
 
-    WebBackendChipGroup createChipGroup(CoreChipGroupOptions options);
+    WebBackendDocument createDocument(WebDocumentOptions options);
 
-    WebBackendChipGroupOptions createChipGroupOptions();
+    WebBackendDocumentOptions createDocumentOptions();
 
-    WebBackendConsentBanner createConsentBanner(CoreConsentBannerOptions options);
+    WebBackendSelectMenu createSelectMenu(CoreSelectMenuOptions options);
 
-    WebBackendConsentBannerOptions createConsentBannerOptions();
+    WebBackendSelectMenuOptions createSelectMenuOptions();
 
-    WebBackendBasicInputField createBasicInputField(CoreBasicInputFieldOptions options);
+    WebBackendSheetView createSheetView(CoreSheetViewOptions options);
 
-    WebBackendBasicInputFieldOptions createBasicInputFieldOptions();
+    WebBackendSheetViewOptions createSheetViewOptions();
 
-    WebBackendButtonBar createButtonBar(CoreButtonBarOptions options);
+    WebBackendFieldSet createFieldSet(CoreFieldSetOptions options);
 
-    WebBackendButtonBarOptions createButtonBarOptions();
+    WebBackendFieldSetOptions createFieldSetOptions();
+
+    WebBackendBasicList createBasicList(CoreBasicListOptions options);
+
+    WebBackendBasicListOptions createBasicListOptions();
 
     WebBackendSvgShape createSvgShape(WebSvgShapeOptions options);
 
     WebBackendSvgShapeOptions createSvgShapeOptions();
 
+    WebBackendMenuItem createMenuItem(CoreMenuItemOptions options);
+
+    WebBackendMenuItemOptions createMenuItemOptions();
+
+    WebBackendIconLabel createIconLabel(CoreIconLabelOptions options);
+
+    WebBackendIconLabelOptions createIconLabelOptions();
+
+    WebBackendRouteLayout createRouteLayout(WebRouteLayoutOptions options);
+
+    WebBackendRouteLayoutOptions createRouteLayoutOptions();
+
+    WebBackendLink createLink(CoreLinkOptions options);
+
+    WebBackendLinkOptions createLinkOptions();
+
+    WebBackendInlineText createInlineText(CoreInlineTextOptions options);
+
+    WebBackendInlineTextOptions createInlineTextOptions();
+
+    WebBackendChipField createChipField(CoreChipFieldOptions options);
+
+    WebBackendChipFieldOptions createChipFieldOptions();
+
+    WebBackendChip createChip(CoreChipOptions options);
+
+    WebBackendChipOptions createChipOptions();
+
+    WebBackendBadge createBadge(CoreBadgeOptions options);
+
+    WebBackendBadgeOptions createBadgeOptions();
+
+    WebBackendBasicListItem createBasicListItem(CoreBasicListItemOptions options);
+
+    WebBackendBasicListItemOptions createBasicListItemOptions();
+
+    WebBackendAccordionItem createAccordionItem(CoreAccordionItemOptions options);
+
+    WebBackendAccordionItemOptions createAccordionItemOptions();
+
+    WebBackendFloatingActionButton createFloatingActionButton(CoreFloatingActionButtonOptions options);
+
+    WebBackendFloatingActionButtonOptions createFloatingActionButtonOptions();
+
+    WebBackendTabBar createTabBar(CoreTabBarOptions options);
+
+    WebBackendTabBarOptions createTabBarOptions();
+
+    WebBackendSlideContainer createSlideContainer(CoreSlideContainerOptions options);
+
+    WebBackendSlideContainerOptions createSlideContainerOptions();
+
+    WebBackendCarousel createCarousel(CoreCarouselOptions options);
+
+    WebBackendCarouselOptions createCarouselOptions();
+
+    WebBackendMenuButtonItem createMenuButtonItem(CoreMenuButtonItemOptions options);
+
+    WebBackendMenuButtonItemOptions createMenuButtonItemOptions();
+
+    WebBackendFilePicker createFilePicker(WebFilePickerOptions options);
+
+    WebBackendFilePickerOptions createFilePickerOptions();
+
+    WebBackendSvgPath createSvgPath(WebSvgPathOptions options);
+
+    WebBackendSvgPathOptions createSvgPathOptions();
+
+    WebBackendTableRow createTableRow(CoreTableRowOptions options);
+
+    WebBackendTableRowOptions createTableRowOptions();
+
+    WebBackendSkeleton createSkeleton(CoreSkeletonOptions options);
+
+    WebBackendSkeletonOptions createSkeletonOptions();
+
+    WebBackendText createText(CoreTextOptions options);
+
+    WebBackendTextOptions createTextOptions();
+
+    WebBackendChipGroup createChipGroup(CoreChipGroupOptions options);
+
+    WebBackendChipGroupOptions createChipGroupOptions();
+
+    WebBackendScriptComponent createScriptComponent(WebScriptComponentOptions options);
+
+    WebBackendScriptComponentOptions createScriptComponentOptions();
+
+    WebBackendOverflowBar createOverflowBar(CoreOverflowBarOptions options);
+
+    WebBackendOverflowBarOptions createOverflowBarOptions();
+
+    WebBackendPageHeader createPageHeader(CorePageHeaderOptions options);
+
+    WebBackendPageHeaderOptions createPageHeaderOptions();
+
+    WebBackendCardGrid createCardGrid(CoreCardGridOptions options);
+
+    WebBackendCardGridOptions createCardGridOptions();
+
+    WebBackendColumnLayout createColumnLayout(CoreColumnLayoutOptions options);
+
+    WebBackendColumnLayoutOptions createColumnLayoutOptions();
+
+    WebBackendDialog createDialog(CoreDialogOptions options);
+
+    WebBackendDialogOptions createDialogOptions();
+
+    WebBackendDivider createDivider(CoreDividerOptions options);
+
+    WebBackendDividerOptions createDividerOptions();
+
+    WebBackendSplitContainerPanel createSplitContainerPanel(CoreSplitContainerPanelOptions options);
+
+    WebBackendSplitContainerPanelOptions createSplitContainerPanelOptions();
+
+    WebBackendSvgImage createSvgImage(WebSvgImageOptions options);
+
+    WebBackendSvgImageOptions createSvgImageOptions();
+
+    WebBackendRowLayout createRowLayout(CoreRowLayoutOptions options);
+
+    WebBackendRowLayoutOptions createRowLayoutOptions();
+
+    WebBackendListItem createListItem(CoreListItemOptions options);
+
+    WebBackendListItemOptions createListItemOptions();
+
+    WebBackendTableBody createTableBody(CoreTableBodyOptions options);
+
+    WebBackendTableBodyOptions createTableBodyOptions();
+
+    WebBackendTableColumnGroup createTableColumnGroup(CoreTableColumnGroupOptions options);
+
+    WebBackendTableColumnGroupOptions createTableColumnGroupOptions();
+
+    WebBackendBottomAppBar createBottomAppBar(CoreBottomAppBarOptions options);
+
+    WebBackendBottomAppBarOptions createBottomAppBarOptions();
+
     WebBackendView createView(CoreViewOptions options);
 
     WebBackendViewOptions createViewOptions();
 
-    WebBackendSvg createSvg(WebSvgOptions options);
+    WebBackendParentComponent createParentComponent(CoreParentComponentPartOptions options);
 
-    WebBackendSvgOptions createSvgOptions();
+    WebBackendParentComponentOptions createParentComponentOptions();
+
+    WebBackendDrawer createDrawer(CoreDrawerOptions options);
+
+    WebBackendDrawerOptions createDrawerOptions();
+
+    WebBackendFilterChip createFilterChip(CoreFilterChipOptions options);
+
+    WebBackendFilterChipOptions createFilterChipOptions();
+
+    WebBackendDropZone createDropZone(CoreDropZoneOptions options);
+
+    WebBackendDropZoneOptions createDropZoneOptions();
+
+    WebBackendRegionSelector createRegionSelector(CoreRegionSelectorOptions options);
+
+    WebBackendRegionSelectorOptions createRegionSelectorOptions();
+
+    WebBackendMenuDivider createMenuDivider(CoreMenuDividerOptions options);
+
+    WebBackendMenuDividerOptions createMenuDividerOptions();
+
+    WebBackendNavigationTree createNavigationTree(CoreNavigationTreeOptions options);
+
+    WebBackendNavigationTreeOptions createNavigationTreeOptions();
+
+    WebBackendMenu createMenu(CoreMenuOptions options);
+
+    WebBackendMenuOptions createMenuOptions();
+
+    WebBackendIconButton createIconButton(CoreIconButtonOptions options);
+
+    WebBackendIconButtonOptions createIconButtonOptions();
+
+    WebBackendSheetRouteLayout createSheetRouteLayout(WebSheetRouteLayoutOptions options);
+
+    WebBackendSheetRouteLayoutOptions createSheetRouteLayoutOptions();
+
+    WebBackendTableHeaderRow createTableHeaderRow(CoreTableHeaderRowOptions options);
+
+    WebBackendTableHeaderRowOptions createTableHeaderRowOptions();
+
+    WebBackendTableHeaderCell createTableHeaderCell(CoreTableHeaderCellOptions options);
+
+    WebBackendTableHeaderCellOptions createTableHeaderCellOptions();
+
+    WebBackendSheetLayout createSheetLayout(CoreSheetLayoutOptions options);
+
+    WebBackendSheetLayoutOptions createSheetLayoutOptions();
+
+    WebBackendScrollableContainer createScrollableContainer(CoreScrollableContainerOptions options);
+
+    WebBackendScrollableContainerOptions createScrollableContainerOptions();
+
+    WebBackendSvgGroup createSvgGroup(WebSvgGroupOptions options);
+
+    WebBackendSvgGroupOptions createSvgGroupOptions();
+
+    WebBackendChatBox createChatBox(CoreChatBoxOptions options);
+
+    WebBackendChatBoxOptions createChatBoxOptions();
+
+    WebBackendFlexContainer createFlexContainer(CoreFlexContainerOptions options);
+
+    WebBackendFlexContainerOptions createFlexContainerOptions();
+
+    WebBackendVideoPlayer createVideoPlayer(CoreVideoPlayerOptions options);
+
+    WebBackendVideoPlayerOptions createVideoPlayerOptions();
+
+    WebBackendBasicCheckbox createBasicCheckbox(CoreBasicCheckboxOptions options);
+
+    WebBackendBasicCheckboxOptions createBasicCheckboxOptions();
+
+    WebBackendMultiEmailAddressField createMultiEmailAddressField(CoreMultiEmailAddressFieldOptions options);
+
+    WebBackendMultiEmailAddressFieldOptions createMultiEmailAddressFieldOptions();
+
+    WebBackendSurface createSurface(CoreSurfaceOptions options);
+
+    WebBackendSurfaceOptions createSurfaceOptions();
+
+    WebBackendAppLayout createAppLayout(CoreAppLayoutOptions options);
+
+    WebBackendAppLayoutOptions createAppLayoutOptions();
+
+    WebBackendMenuButton createMenuButton(CoreMenuButtonOptions options);
+
+    WebBackendMenuButtonOptions createMenuButtonOptions();
+
+    WebBackendScrollableContainerEdge createScrollableContainerEdge(CoreScrollableContainerEdgeOptions options);
+
+    WebBackendScrollableContainerEdgeOptions createScrollableContainerEdgeOptions();
+
+    WebBackendNavigationTreeLink createNavigationTreeLink(CoreNavigationTreeLinkOptions options);
+
+    WebBackendNavigationTreeLinkOptions createNavigationTreeLinkOptions();
+
+    WebBackendAudioPlayer createAudioPlayer(CoreAudioPlayerOptions options);
+
+    WebBackendAudioPlayerOptions createAudioPlayerOptions();
+
+    WebBackendSplitContainerDivider createSplitContainerDivider(CoreSplitContainerDividerOptions options);
+
+    WebBackendSplitContainerDividerOptions createSplitContainerDividerOptions();
+
+    WebBackendConsentBanner createConsentBanner(CoreConsentBannerOptions options);
+
+    WebBackendConsentBannerOptions createConsentBannerOptions();
+
+    WebBackendFloatingPanel createFloatingPanel(CoreFloatingPanelOptions options);
+
+    WebBackendFloatingPanelOptions createFloatingPanelOptions();
+
+    WebBackendLineBreak createLineBreak(CoreLineBreakOptions options);
+
+    WebBackendLineBreakOptions createLineBreakOptions();
+
+    WebBackendAppLayoutBody createAppLayoutBody(CoreAppLayoutBodyOptions options);
+
+    WebBackendAppLayoutBodyOptions createAppLayoutBodyOptions();
+
+    WebBackendCheckboxTableCell createCheckboxTableCell(CoreCheckboxTableCellOptions options);
+
+    WebBackendCheckboxTableCellOptions createCheckboxTableCellOptions();
+
+    WebBackendCard createCard(CoreCardOptions options);
+
+    WebBackendCardOptions createCardOptions();
+
+    WebBackendHeading createHeading(CoreHeadingOptions options);
+
+    WebBackendHeadingOptions createHeadingOptions();
+
+    WebBackendBanner createBanner(CoreBannerOptions options);
+
+    WebBackendBannerOptions createBannerOptions();
+
+    WebBackendSvgRect createSvgRect(WebSvgRectOptions options);
+
+    WebBackendSvgRectOptions createSvgRectOptions();
+
+    WebBackendAvatar createAvatar(CoreAvatarOptions options);
+
+    WebBackendAvatarOptions createAvatarOptions();
+
+    WebBackendNavigationTreeGroup createNavigationTreeGroup(CoreNavigationTreeGroupOptions options);
+
+    WebBackendNavigationTreeGroupOptions createNavigationTreeGroupOptions();
+
+    WebBackendImage createImage(CoreImageOptions options);
+
+    WebBackendImageOptions createImageOptions();
+
+    WebBackendTextBlock createTextBlock(CoreTextBlockOptions options);
+
+    WebBackendTextBlockOptions createTextBlockOptions();
+
+    WebBackendTableHeader createTableHeader(CoreTableHeaderOptions options);
+
+    WebBackendTableHeaderOptions createTableHeaderOptions();
+
+    WebBackendProgressIndicator createProgressIndicator(CoreProgressIndicatorOptions options);
+
+    WebBackendProgressIndicatorOptions createProgressIndicatorOptions();
+
+    WebBackendParagraph createParagraph(CoreParagraphOptions options);
+
+    WebBackendParagraphOptions createParagraphOptions();
+
+    WebBackendTable createTable(CoreTableOptions options);
+
+    WebBackendTableOptions createTableOptions();
+
+    WebBackendBaseComponent createBaseComponent(CoreBaseComponentPartOptions options);
+
+    WebBackendBaseComponentOptions createBaseComponentOptions();
+
+    WebBackendCheckboxTableColumn createCheckboxTableColumn(CoreCheckboxTableColumnOptions options);
+
+    WebBackendCheckboxTableColumnOptions createCheckboxTableColumnOptions();
+
+    WebBackendBasicInputField createBasicInputField(CoreBasicInputFieldOptions options);
+
+    WebBackendBasicInputFieldOptions createBasicInputFieldOptions();
+
+    WebBackendSplitContainer createSplitContainer(CoreSplitContainerOptions options);
+
+    WebBackendSplitContainerOptions createSplitContainerOptions();
+
+    WebBackendMessageDialog createMessageDialog(CoreMessageDialogOptions options);
+
+    WebBackendMessageDialogOptions createMessageDialogOptions();
+
+    WebBackendMediaPlayer createMediaPlayer(CoreMediaPlayerOptions options);
+
+    WebBackendMediaPlayerOptions createMediaPlayerOptions();
+
+    WebBackendCheckbox createCheckbox(CoreCheckboxOptions options);
+
+    WebBackendCheckboxOptions createCheckboxOptions();
+
+    WebBackendScrollableContainerScrollArea createScrollableContainerScrollArea(CoreScrollableContainerScrollAreaOptions options);
+
+    WebBackendScrollableContainerScrollAreaOptions createScrollableContainerScrollAreaOptions();
+
+    WebBackendNavigationLink createNavigationLink(CoreNavigationLinkOptions options);
+
+    WebBackendNavigationLinkOptions createNavigationLinkOptions();
+
+    WebBackendDocumentBody createDocumentBody(WebDocumentBodyOptions options);
+
+    WebBackendDocumentBodyOptions createDocumentBodyOptions();
+
+    WebBackendCurrencySelector createCurrencySelector(CoreCurrencySelectorOptions options);
+
+    WebBackendCurrencySelectorOptions createCurrencySelectorOptions();
+
+    WebBackendRotatingText createRotatingText(CoreRotatingTextOptions options);
+
+    WebBackendRotatingTextOptions createRotatingTextOptions();
+
+    WebBackendTextTrack createTextTrack(CoreTextTrackOptions options);
+
+    WebBackendTextTrackOptions createTextTrackOptions();
+
+    WebBackendContainer createContainer(CoreContainerOptions options);
+
+    WebBackendContainerOptions createContainerOptions();
+
+    WebBackendSearchField createSearchField(CoreSearchFieldOptions options);
+
+    WebBackendSearchFieldOptions createSearchFieldOptions();
+
+    WebBackendTableColumn createTableColumn(CoreTableColumnOptions options);
+
+    WebBackendTableColumnOptions createTableColumnOptions();
+
+    WebBackendPasswordField createPasswordField(CorePasswordFieldOptions options);
+
+    WebBackendPasswordFieldOptions createPasswordFieldOptions();
+
+    WebBackendButtonBar createButtonBar(CoreButtonBarOptions options);
+
+    WebBackendButtonBarOptions createButtonBarOptions();
+
+    WebBackendTopAppBar createTopAppBar(CoreTopAppBarOptions options);
+
+    WebBackendTopAppBarOptions createTopAppBarOptions();
+
+    WebBackendIcon createIcon(CoreIconOptions options);
+
+    WebBackendIconOptions createIconOptions();
 
     void setRootComponent(RootComponent rootComponent);
 
