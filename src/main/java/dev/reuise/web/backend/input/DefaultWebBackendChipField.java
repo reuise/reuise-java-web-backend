@@ -28,6 +28,8 @@ import java.io.PrintWriter;
 import java.util.Collection;
 import java.util.Map;
 import java.util.Set;
+// Option: Loading - CORE
+// Option: SkeletonOptions - CORE
 // Option: Size - CORE
 // Option: SupportingText - CORE
 // Option: Label - CORE
@@ -469,6 +471,7 @@ public abstract class DefaultWebBackendChipField<S extends DefaultWebBackendChip
     public Map<String, Object> getClientConfiguration() {
         dev.reuise.core.CoreComponentOptions defaults = clientConfigurationDefaults.computeIfAbsent(getComponentFactory().getClass(), ignored -> getComponentFactory().createChipFieldOptions());
         java.util.Map<String, Object> values = new java.util.LinkedHashMap<>();
+        dev.reuise.web.core.hydration.ClientConfiguration.putDifferent(values, "loading", isLoading(), Boolean.TRUE.equals(defaults.getOptionValue("loading")));
         dev.reuise.web.core.hydration.ClientConfiguration.putDifferent(values, "size", getSize(), defaults.getOptionValue("size"));
         dev.reuise.web.core.hydration.ClientConfiguration.putDifferent(values, "error", isError(), Boolean.TRUE.equals(defaults.getOptionValue("error")));
         dev.reuise.web.core.hydration.ClientConfiguration.putDifferent(values, "supportingText", getSupportingText(), defaults.getOptionValue("supportingText"));

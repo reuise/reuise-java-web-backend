@@ -25,6 +25,8 @@ import dev.reuise.web.backend.parentcomponent.WebBackendParentComponentPartOptio
 import dev.reuise.web.core.navigation.AbstractWebNavigationTreeLinkOptions;
 import dev.reuise.web.core.view.PathMatchType;
 import dev.reuise.webstyles.Style;
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collection;
 import java.util.List;
 import java.util.Map;
@@ -106,6 +108,7 @@ public abstract class AbstractWebBackendNavigationTreeLinkOptions<S extends Abst
             return false;
 
         setBaseStyleClass("reuise-navigationtreelink");
+        setStoreInElementOptions(new ArrayList(Arrays.asList("selected")));
         return true;
     }
 

@@ -22,6 +22,8 @@ import dev.reuise.web.backend.layout.WebBackendFlexContainerPartOptions;
 import dev.reuise.web.backend.parentcomponent.WebBackendParentComponentPartOptions;
 import dev.reuise.web.core.navigation.AbstractWebNavigationTreeOptions;
 import dev.reuise.webstyles.Style;
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collection;
 import java.util.List;
 import java.util.Map;
@@ -114,6 +116,7 @@ public abstract class AbstractWebBackendNavigationTreeOptions<S extends Abstract
 
         setTagName("nav");
         setBaseStyleClass("reuise-navigationtree");
+        setStoreInElementOptions(new ArrayList(Arrays.asList("rowHighlight", "selectedFontWeight", "autoSelect", "expandSelected")));
         return true;
     }
 

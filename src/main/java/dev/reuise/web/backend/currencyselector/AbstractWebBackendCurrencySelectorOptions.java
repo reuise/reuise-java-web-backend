@@ -13,6 +13,7 @@ import dev.reuise.core.menu.CoreMenuOptions;
 import dev.reuise.core.option.ComponentCreator;
 import dev.reuise.core.option.ComponentOption;
 import dev.reuise.core.parentcomponent.CoreParentComponent;
+import dev.reuise.core.skeleton.CoreSkeletonOptions;
 import dev.reuise.core.theme.Theme;
 import dev.reuise.web.backend.basecomponent.WebBackendBaseComponentPartOptions;
 import dev.reuise.web.backend.input.WebBackendTextField;
@@ -28,6 +29,8 @@ import java.util.Collection;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
+// Option: Loading - CORE
+// Option: SkeletonOptions - CORE
 // Option: Items - CORE
 // Option: Children - CORE
 // Option: Hydrate - WEB_BACKEND
@@ -100,6 +103,38 @@ public abstract class AbstractWebBackendCurrencySelectorOptions<S extends Abstra
 
     public void onInitialize() {
         super.onInitialize();
+    }
+
+    @Override
+    public boolean isLoading() {
+        return selectMenuPart.isLoading();
+    }
+
+    @Override
+    public ComponentOption<Boolean> getLoadingOption() {
+        return selectMenuPart.getLoadingOption();
+    }
+
+    @Override
+    public S setLoading(Boolean loading) {
+        this.selectMenuPart.setLoading(loading);
+        return self();
+    }
+
+    @Override
+    public CoreSkeletonOptions getSkeletonOptions() {
+        return selectMenuPart.getSkeletonOptions();
+    }
+
+    @Override
+    public ComponentOption<CoreSkeletonOptions> getSkeletonOptionsOption() {
+        return selectMenuPart.getSkeletonOptionsOption();
+    }
+
+    @Override
+    public S setSkeletonOptions(CoreSkeletonOptions skeletonOptions) {
+        this.selectMenuPart.setSkeletonOptions(skeletonOptions);
+        return self();
     }
 
     @Override

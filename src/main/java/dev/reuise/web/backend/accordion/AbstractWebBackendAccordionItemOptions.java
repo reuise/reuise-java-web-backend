@@ -130,7 +130,7 @@ public abstract class AbstractWebBackendAccordionItemOptions<S extends AbstractW
 
         setTagName("div");
         setStyleClass("reuise-accordionitem");
-        setStoreInElementOptions(new ArrayList(Arrays.asList("expanded", "toggleAtEnd")));
+        setStoreInElementOptions(new ArrayList(Arrays.asList("expanded", "toggleAtEnd", "headingLabel", "labelFontWeight")));
         setDirection(FlexDirection.COLUMN);
         return true;
     }

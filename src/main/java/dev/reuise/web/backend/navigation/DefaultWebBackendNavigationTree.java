@@ -12,6 +12,7 @@ import dev.reuise.core.option.OptionApplicator;
 import dev.reuise.core.theme.Theme;
 import dev.reuise.web.backend.WebBackendComponentFactory;
 import dev.reuise.web.backend.WebBackendComponentType;
+import dev.reuise.web.backend.WebBackendRootScope;
 import dev.reuise.web.backend.accordion.WebBackendAccordionPart;
 import dev.reuise.web.backend.basecomponent.WebBackendBaseComponentPart;
 import dev.reuise.web.backend.layout.WebBackendContainerPart;
@@ -433,8 +434,13 @@ public abstract class DefaultWebBackendNavigationTree<S extends DefaultWebBacken
         super.onInitializeCommonStyle(commonStyles);
     }
 
+    // Implementation
     @Override
     public void writeTo(PrintWriter writer) {
+        if (isAutoSelect() || isExpandSelected()) {
+            RootComponent root = (getRootComponent() != null) ? getRootComponent() : WebBackendRootScope.get();
+            applySelection(root instanceof WebRootComponent ? ((WebRootComponent) (root)).getPath() : null);
+        }
         writeStartTag(writer);
         parentComponentPart.writeTo(writer);
         writeEndTag(writer);
@@ -445,10 +451,15 @@ public abstract class DefaultWebBackendNavigationTree<S extends DefaultWebBacken
     }
 
     public boolean isClientHydrationRequired() {
-        if (getAnimation() != null) return true; return false;
+        if (isAutoSelect()) return true; if (getAnimation() != null) return true; return false;
     }
 
     public void synchronizeClientAttributes() {
+        dev.reuise.core.CoreComponentOptions defaults = clientConfigurationDefaults.computeIfAbsent(getComponentFactory().getClass(), ignored -> getComponentFactory().createNavigationTreeOptions());
+        Object value0 = isRowHighlight(); if (value0 == null) removeAttribute("data-rowhighlight"); else if (!java.util.Objects.equals(value0, Boolean.TRUE.equals(defaults.getOptionValue("rowHighlight"))) || getAttribute("data-rowhighlight") != null) setData("rowHighlight", value0.toString());;
+        Object value1 = getSelectedFontWeight(); if (value1 == null) removeAttribute("data-selectedfontweight"); else if (!java.util.Objects.equals(value1, defaults.getOptionValue("selectedFontWeight")) || getAttribute("data-selectedfontweight") != null) setData("selectedFontWeight", value1.toString());;
+        Object value2 = isAutoSelect(); if (value2 == null) removeAttribute("data-autoselect"); else if (!java.util.Objects.equals(value2, Boolean.TRUE.equals(defaults.getOptionValue("autoSelect"))) || getAttribute("data-autoselect") != null) setData("autoSelect", value2.toString());;
+        Object value3 = isExpandSelected(); if (value3 == null) removeAttribute("data-expandselected"); else if (!java.util.Objects.equals(value3, Boolean.TRUE.equals(defaults.getOptionValue("expandSelected"))) || getAttribute("data-expandselected") != null) setData("expandSelected", value3.toString());;
     }
 
     public Map<String, Object> getClientConfiguration() {

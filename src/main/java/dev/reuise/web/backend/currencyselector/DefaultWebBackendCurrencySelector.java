@@ -29,6 +29,8 @@ import java.util.Arrays;
 import java.util.Collection;
 import java.util.Map;
 import java.util.Set;
+// Option: Loading - CORE
+// Option: SkeletonOptions - CORE
 // Option: Items - CORE
 // Option: Children - CORE
 // Option: Hydrate - WEB_BACKEND
@@ -434,6 +436,7 @@ public abstract class DefaultWebBackendCurrencySelector<S extends DefaultWebBack
     public Map<String, Object> getClientConfiguration() {
         dev.reuise.core.CoreComponentOptions defaults = clientConfigurationDefaults.computeIfAbsent(getComponentFactory().getClass(), ignored -> getComponentFactory().createCurrencySelectorOptions());
         java.util.Map<String, Object> values = new java.util.LinkedHashMap<>();
+        dev.reuise.web.core.hydration.ClientConfiguration.putDifferent(values, "loading", isLoading(), Boolean.TRUE.equals(defaults.getOptionValue("loading")));
         dev.reuise.web.core.hydration.ClientConfiguration.putDifferent(values, "defaultFromBrowser", isDefaultFromBrowser(), Boolean.TRUE.equals(defaults.getOptionValue("defaultFromBrowser")));
         java.util.List<java.util.Map<String, Object>> states = new java.util.ArrayList<>(); java.util.Set<dev.reuise.core.State> hydrationStates = new java.util.LinkedHashSet<>(getStyleStates()); hydrationStates.addAll(((dev.reuise.core.option.OptionStateTracker) getBaseComponentPart()).getRecordedOptionStates()); for (dev.reuise.core.State state : hydrationStates) { if (state == null) continue; java.util.Map<String, Object> stateValues = new java.util.LinkedHashMap<>(); if (!stateValues.isEmpty()) states.add(dev.reuise.web.core.hydration.ClientConfiguration.state(state, stateValues)); };
         return dev.reuise.web.core.hydration.ClientConfiguration.compact(values, states);

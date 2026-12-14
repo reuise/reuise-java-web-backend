@@ -16,6 +16,7 @@ import dev.reuise.core.layout.CoreContainerOptions;
 import dev.reuise.core.option.ComponentCreator;
 import dev.reuise.core.option.ComponentOption;
 import dev.reuise.core.parentcomponent.CoreParentComponent;
+import dev.reuise.core.skeleton.CoreSkeletonOptions;
 import dev.reuise.core.text.CoreInlineText;
 import dev.reuise.core.text.CoreInlineTextOptions;
 import dev.reuise.core.text.CoreLabel;
@@ -37,6 +38,8 @@ import java.util.Collection;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
+// Option: Loading - CORE
+// Option: SkeletonOptions - CORE
 // Option: Size - CORE
 // Option: Error - CORE
 // Option: SupportingText - CORE
@@ -113,6 +116,38 @@ public abstract class AbstractWebBackendSearchFieldOptions<S extends AbstractWeb
 
     public void onInitialize() {
         super.onInitialize();
+    }
+
+    @Override
+    public boolean isLoading() {
+        return textFieldPart.isLoading();
+    }
+
+    @Override
+    public ComponentOption<Boolean> getLoadingOption() {
+        return textFieldPart.getLoadingOption();
+    }
+
+    @Override
+    public S setLoading(Boolean loading) {
+        this.textFieldPart.setLoading(loading);
+        return self();
+    }
+
+    @Override
+    public CoreSkeletonOptions getSkeletonOptions() {
+        return textFieldPart.getSkeletonOptions();
+    }
+
+    @Override
+    public ComponentOption<CoreSkeletonOptions> getSkeletonOptionsOption() {
+        return textFieldPart.getSkeletonOptionsOption();
+    }
+
+    @Override
+    public S setSkeletonOptions(CoreSkeletonOptions skeletonOptions) {
+        this.textFieldPart.setSkeletonOptions(skeletonOptions);
+        return self();
     }
 
     @Override

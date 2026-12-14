@@ -13,6 +13,8 @@ import dev.reuise.web.backend.basecomponent.WebBackendBaseComponentPartOptions;
 import dev.reuise.web.backend.parentcomponent.WebBackendParentComponentPartOptions;
 import dev.reuise.web.core.media.AbstractWebVideoPlayerOptions;
 import dev.reuise.webstyles.Style;
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collection;
 import java.util.List;
 import java.util.Map;
@@ -89,6 +91,7 @@ public abstract class AbstractWebBackendVideoPlayerOptions<S extends AbstractWeb
 
         setTagName("video");
         setBaseStyleClass("reuise-videoplayer");
+        setStoreInElementOptions(new ArrayList(Arrays.asList("clickToPlay", "preload", "playsInline", "aspectRatio", "objectFit", "playLabel", "mobilePoster", "mobilePosterBreakpoint", "startTime", "endTime", "background", "pauseWhenOffscreen", "exclusivePlayback", "showDuration", "durationLabel", "maxFrameWidth")));
         return true;
     }
 

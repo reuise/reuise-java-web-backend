@@ -424,6 +424,10 @@ public abstract class DefaultWebBackendNavigationTreeLink<S extends DefaultWebBa
     // Implementation
     @Override
     public void writeTo(PrintWriter writer) {
+        if (isSelected()) {
+            String url = getUrl();
+            setAttribute("aria-current", (url != null) && (url.indexOf('#') >= 0) ? "location" : "page");
+        }
         getLinkPart().writeTo(writer);
     }
 
@@ -440,6 +444,7 @@ public abstract class DefaultWebBackendNavigationTreeLink<S extends DefaultWebBa
         Object value0 = isUseHistoryApi(); if (value0 == null) removeAttribute("data-usehistoryapi"); else if (!java.util.Objects.equals(value0, Boolean.TRUE.equals(defaults.getOptionValue("useHistoryApi"))) || getAttribute("data-usehistoryapi") != null) setData("useHistoryApi", value0.toString());;
         Object value1 = getExternalIndicator(); if (value1 == null) removeAttribute("data-externalindicator"); else if (!java.util.Objects.equals(value1, defaults.getOptionValue("externalIndicator")) || getAttribute("data-externalindicator") != null) setData("externalIndicator", value1.toString());;
         Object value2 = getActiveMatchType(); if (value2 == null) removeAttribute("data-activematchtype"); else if (!java.util.Objects.equals(value2, defaults.getOptionValue("activeMatchType")) || getAttribute("data-activematchtype") != null) setData("activeMatchType", value2.toString());;
+        Object value3 = isSelected(); if (value3 == null) removeAttribute("data-selected"); else if (!java.util.Objects.equals(value3, Boolean.TRUE.equals(defaults.getOptionValue("selected"))) || getAttribute("data-selected") != null) setData("selected", value3.toString());;
     }
 
     public Map<String, Object> getClientConfiguration() {

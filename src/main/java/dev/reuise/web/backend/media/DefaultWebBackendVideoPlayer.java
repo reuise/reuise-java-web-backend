@@ -393,10 +393,27 @@ public abstract class DefaultWebBackendVideoPlayer<S extends DefaultWebBackendVi
     }
 
     public boolean isClientHydrationRequired() {
-        return false;
+        return true;
     }
 
     public void synchronizeClientAttributes() {
+        dev.reuise.core.CoreComponentOptions defaults = clientConfigurationDefaults.computeIfAbsent(getComponentFactory().getClass(), ignored -> getComponentFactory().createVideoPlayerOptions());
+        Object value0 = isClickToPlay(); if (value0 == null) removeAttribute("data-clicktoplay"); else if (!java.util.Objects.equals(value0, Boolean.TRUE.equals(defaults.getOptionValue("clickToPlay"))) || getAttribute("data-clicktoplay") != null) setData("clickToPlay", value0.toString());;
+        Object value1 = getPreload(); if (value1 == null) removeAttribute("data-preload"); else if (!java.util.Objects.equals(value1, defaults.getOptionValue("preload")) || getAttribute("data-preload") != null) setData("preload", value1.toString());;
+        Object value2 = isPlaysInline(); if (value2 == null) removeAttribute("data-playsinline"); else if (!java.util.Objects.equals(value2, Boolean.TRUE.equals(defaults.getOptionValue("playsInline"))) || getAttribute("data-playsinline") != null) setData("playsInline", value2.toString());;
+        Object value3 = getAspectRatio(); if (value3 == null) removeAttribute("data-aspectratio"); else if (!java.util.Objects.equals(value3, defaults.getOptionValue("aspectRatio")) || getAttribute("data-aspectratio") != null) setData("aspectRatio", value3.toString());;
+        Object value4 = getObjectFit(); if (value4 == null) removeAttribute("data-objectfit"); else if (!java.util.Objects.equals(value4, defaults.getOptionValue("objectFit")) || getAttribute("data-objectfit") != null) setData("objectFit", value4.toString());;
+        Object value5 = getPlayLabel(); if (value5 == null) removeAttribute("data-playlabel"); else if (!java.util.Objects.equals(value5, defaults.getOptionValue("playLabel")) || getAttribute("data-playlabel") != null) setData("playLabel", value5.toString());;
+        Object value6 = getMobilePoster(); if (value6 == null) removeAttribute("data-mobileposter"); else if (!java.util.Objects.equals(value6, defaults.getOptionValue("mobilePoster")) || getAttribute("data-mobileposter") != null) setData("mobilePoster", value6.toString());;
+        Object value7 = getMobilePosterBreakpoint(); if (value7 == null) removeAttribute("data-mobileposterbreakpoint"); else if (!java.util.Objects.equals(value7, defaults.getOptionValue("mobilePosterBreakpoint")) || getAttribute("data-mobileposterbreakpoint") != null) setData("mobilePosterBreakpoint", value7.toString());;
+        Object value8 = getStartTime(); if (value8 == null) removeAttribute("data-starttime"); else if (!java.util.Objects.equals(value8, defaults.getOptionValue("startTime")) || getAttribute("data-starttime") != null) setData("startTime", value8.toString());;
+        Object value9 = getEndTime(); if (value9 == null) removeAttribute("data-endtime"); else if (!java.util.Objects.equals(value9, defaults.getOptionValue("endTime")) || getAttribute("data-endtime") != null) setData("endTime", value9.toString());;
+        Object value10 = isBackground(); if (value10 == null) removeAttribute("data-background"); else if (!java.util.Objects.equals(value10, Boolean.TRUE.equals(defaults.getOptionValue("background"))) || getAttribute("data-background") != null) setData("background", value10.toString());;
+        Object value11 = isPauseWhenOffscreen(); if (value11 == null) removeAttribute("data-pausewhenoffscreen"); else if (!java.util.Objects.equals(value11, Boolean.TRUE.equals(defaults.getOptionValue("pauseWhenOffscreen"))) || getAttribute("data-pausewhenoffscreen") != null) setData("pauseWhenOffscreen", value11.toString());;
+        Object value12 = isExclusivePlayback(); if (value12 == null) removeAttribute("data-exclusiveplayback"); else if (!java.util.Objects.equals(value12, Boolean.TRUE.equals(defaults.getOptionValue("exclusivePlayback"))) || getAttribute("data-exclusiveplayback") != null) setData("exclusivePlayback", value12.toString());;
+        Object value13 = isShowDuration(); if (value13 == null) removeAttribute("data-showduration"); else if (!java.util.Objects.equals(value13, Boolean.TRUE.equals(defaults.getOptionValue("showDuration"))) || getAttribute("data-showduration") != null) setData("showDuration", value13.toString());;
+        Object value14 = getDurationLabel(); if (value14 == null) removeAttribute("data-durationlabel"); else if (!java.util.Objects.equals(value14, defaults.getOptionValue("durationLabel")) || getAttribute("data-durationlabel") != null) setData("durationLabel", value14.toString());;
+        Object value15 = getMaxFrameWidth(); if (value15 == null) removeAttribute("data-maxframewidth"); else if (!java.util.Objects.equals(value15, defaults.getOptionValue("maxFrameWidth")) || getAttribute("data-maxframewidth") != null) setData("maxFrameWidth", value15.toString());;
     }
 
     public Map<String, Object> getClientConfiguration() {

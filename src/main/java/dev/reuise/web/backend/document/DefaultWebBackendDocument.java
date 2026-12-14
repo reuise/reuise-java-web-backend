@@ -27,9 +27,11 @@ import dev.reuise.web.core.document.ExternalStyleSheet;
 import dev.reuise.web.core.document.HydrationJson;
 import dev.reuise.web.core.document.ImportMap;
 import dev.reuise.web.core.document.Metadata;
+import dev.reuise.web.core.document.SectionScrollStyles;
 import dev.reuise.web.core.document.StructuredData;
 import dev.reuise.web.core.document.StructuredDataType;
 import dev.reuise.web.core.hydration.ClientConfigurationSource;
+import dev.reuise.web.core.style.CssValues;
 import dev.reuise.webstyles.Style;
 import dev.reuise.webstyles.StyleBuilder;
 import dev.reuise.webstyles.StyleSheet;
@@ -118,6 +120,24 @@ import java.util.stream.Collectors;
 public abstract class DefaultWebBackendDocument<S extends DefaultWebBackendDocument<S, O>, O extends WebBackendDocumentOptions> extends DefaultWebDocumentPart<S, O> implements ClientConfigurationSource , WebBackendComponentType<S, O> , WebBackendDocument {
     private final List<Map.Entry<String, String>> alternateLanguageLinks = new ArrayList<>();
 
+    private boolean sectionScrollStylesAdded;
+
+    /**
+     * Pure CSS, so section links scroll correctly before (or without) hydration.
+     */
+    private void initializeSectionScrollStyles() {
+        if (!isSmoothSectionScroll())
+            return;
+
+        if (!sectionScrollStylesAdded) {
+            sectionScrollStylesAdded = true;
+            SectionScrollStyles.initialize(commonStyles);
+        }
+        if (sectionScrollOffset != null)
+            CssValues.set(commonStyles.addRule("html[data-sectionscrolloffset]"), "--reuise-section-scroll-offset", sectionScrollOffset);
+
+    }
+
     @Override
     public S addMetadata(String name, String value) {
         return addMetadata(new Metadata(name, value));
@@ -183,7 +203,7 @@ public abstract class DefaultWebBackendDocument<S extends DefaultWebBackendDocum
     }
 
     private String scriptData(String json) {
-        return json.replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026").replace(" ", "\\u2028").replace(" ", "\\u2029");
+        return json.replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026").replace("?", "\\u2028").replace("?", "\\u2029");
     }
 
     @Override
@@ -235,6 +255,10 @@ public abstract class DefaultWebBackendDocument<S extends DefaultWebBackendDocum
     protected List<String> keywords;
 
     protected String themeColor;
+
+    protected Boolean smoothSectionScroll;
+
+    protected String sectionScrollOffset;
 
     protected String language;
 
@@ -986,6 +1010,40 @@ public abstract class DefaultWebBackendDocument<S extends DefaultWebBackendDocum
         return self();
     }
 
+    @Override
+    public boolean isSmoothSectionScroll() {
+        return Boolean.TRUE.equals(smoothSectionScroll);
+    }
+
+    // Implementation
+    @Override
+    public S setSmoothSectionScroll(Boolean smoothSectionScroll) {
+        this.smoothSectionScroll = Boolean.TRUE.equals(smoothSectionScroll);
+        if (this.smoothSectionScroll)
+            setAttribute("data-smoothsectionscroll", "true");
+        else
+            removeAttribute("data-smoothsectionscroll");
+
+        return self();
+    }
+
+    @Override
+    public String getSectionScrollOffset() {
+        return sectionScrollOffset;
+    }
+
+    // Implementation
+    @Override
+    public S setSectionScrollOffset(String sectionScrollOffset) {
+        this.sectionScrollOffset = CssValues.requireSafe(sectionScrollOffset, "SectionScrollOffset");
+        if (this.sectionScrollOffset == null)
+            removeAttribute("data-sectionscrolloffset");
+        else
+            setAttribute("data-sectionscrolloffset", this.sectionScrollOffset);
+
+        return self();
+    }
+
     // Implementation
     @Override
     public String getLanguage() {
@@ -1231,6 +1289,7 @@ public abstract class DefaultWebBackendDocument<S extends DefaultWebBackendDocum
                 writer.write(">");
             });
         }
+        initializeSectionScrollStyles();
         Collection<StyleSheet> commonStyleSheets = commonStyles.getStyleSheets();
         if (commonStyleSheets != null) {
             commonStyleSheets.stream().forEach(s -> {
@@ -1352,6 +1411,8 @@ public abstract class DefaultWebBackendDocument<S extends DefaultWebBackendDocum
         dev.reuise.web.core.hydration.ClientConfiguration.putDifferent(values, "viewId", getViewId(), defaults.getOptionValue("viewId"));
         dev.reuise.web.core.hydration.ClientConfiguration.putDifferent(values, "description", getDescription(), defaults.getOptionValue("description"));
         dev.reuise.web.core.hydration.ClientConfiguration.putDifferent(values, "themeColor", getThemeColor(), defaults.getOptionValue("themeColor"));
+        dev.reuise.web.core.hydration.ClientConfiguration.putDifferent(values, "smoothSectionScroll", isSmoothSectionScroll(), Boolean.TRUE.equals(defaults.getOptionValue("smoothSectionScroll")));
+        dev.reuise.web.core.hydration.ClientConfiguration.putDifferent(values, "sectionScrollOffset", getSectionScrollOffset(), defaults.getOptionValue("sectionScrollOffset"));
         dev.reuise.web.core.hydration.ClientConfiguration.putDifferent(values, "language", getLanguage(), defaults.getOptionValue("language"));
         dev.reuise.web.core.hydration.ClientConfiguration.putDifferent(values, "textDirection", getTextDirection(), defaults.getOptionValue("textDirection"));
         dev.reuise.web.core.hydration.ClientConfiguration.putDifferent(values, "path", getPath(), defaults.getOptionValue("path"));

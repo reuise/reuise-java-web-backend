@@ -32,6 +32,8 @@ import java.util.Map;
 import java.util.Set;
 // Option: Expanded - CORE
 // Option: ToggleAtEnd - CORE
+// Option: HeadingLabel - CORE
+// Option: LabelFontWeight - CORE
 // Option: Direction - CORE
 // Option: JustifyContent - CORE
 // Option: AlignItems - CORE
@@ -502,6 +504,8 @@ public abstract class DefaultWebBackendNavigationTreeGroup<S extends DefaultWebB
         dev.reuise.core.CoreComponentOptions defaults = clientConfigurationDefaults.computeIfAbsent(getComponentFactory().getClass(), ignored -> getComponentFactory().createNavigationTreeGroupOptions());
         Object value0 = isExpanded(); if (value0 == null) removeAttribute("data-expanded"); else if (!java.util.Objects.equals(value0, Boolean.TRUE.equals(defaults.getOptionValue("expanded"))) || getAttribute("data-expanded") != null) setData("expanded", value0.toString());;
         Object value1 = isToggleAtEnd(); if (value1 == null) removeAttribute("data-toggleatend"); else if (!java.util.Objects.equals(value1, Boolean.TRUE.equals(defaults.getOptionValue("toggleAtEnd"))) || getAttribute("data-toggleatend") != null) setData("toggleAtEnd", value1.toString());;
+        Object value2 = isHeadingLabel(); if (value2 == null) removeAttribute("data-headinglabel"); else if (!java.util.Objects.equals(value2, Boolean.TRUE.equals(defaults.getOptionValue("headingLabel"))) || getAttribute("data-headinglabel") != null) setData("headingLabel", value2.toString());;
+        Object value3 = getLabelFontWeight(); if (value3 == null) removeAttribute("data-labelfontweight"); else if (!java.util.Objects.equals(value3, defaults.getOptionValue("labelFontWeight")) || getAttribute("data-labelfontweight") != null) setData("labelFontWeight", value3.toString());;
     }
 
     public Map<String, Object> getClientConfiguration() {

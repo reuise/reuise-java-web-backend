@@ -455,6 +455,8 @@ public abstract class DefaultWebBackendMenuButton<S extends DefaultWebBackendMen
         Object value1 = isExpanded(); if (value1 == null) removeAttribute("data-expanded"); else if (!java.util.Objects.equals(value1, Boolean.TRUE.equals(defaults.getOptionValue("expanded"))) || getAttribute("data-expanded") != null) setData("expanded", value1.toString());;
         Object value2 = isActionMenu(); if (value2 == null) removeAttribute("data-actionmenu"); else if (!java.util.Objects.equals(value2, Boolean.TRUE.equals(defaults.getOptionValue("actionMenu"))) || getAttribute("data-actionmenu") != null) setData("actionMenu", value2.toString());;
         Object value3 = isShowChevron(); if (value3 == null) removeAttribute("data-showchevron"); else if (!java.util.Objects.equals(value3, Boolean.TRUE.equals(defaults.getOptionValue("showChevron"))) || getAttribute("data-showchevron") != null) setData("showChevron", value3.toString());;
+        Object value4 = getPopupLayer(); if (value4 == null) removeAttribute("data-popuplayer"); else if (!java.util.Objects.equals(value4, defaults.getOptionValue("popupLayer")) || getAttribute("data-popuplayer") != null) setData("popupLayer", value4.toString());;
+        Object value5 = getPopupAlignment(); if (value5 == null) removeAttribute("data-popupalignment"); else if (!java.util.Objects.equals(value5, defaults.getOptionValue("popupAlignment")) || getAttribute("data-popupalignment") != null) setData("popupAlignment", value5.toString());;
     }
 
     public Map<String, Object> getClientConfiguration() {

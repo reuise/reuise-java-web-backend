@@ -45,6 +45,8 @@ import java.util.Map;
 import java.util.function.Function;
 // Option: Expanded - CORE
 // Option: ToggleAtEnd - CORE
+// Option: HeadingLabel - CORE
+// Option: LabelFontWeight - CORE
 // Option: Direction - CORE
 // Option: JustifyContent - CORE
 // Option: AlignItems - CORE
@@ -172,6 +174,38 @@ public abstract class AbstractWebBackendNavigationTreeGroupOptions<S extends Abs
     @Override
     public S setToggleAtEnd(Boolean toggleAtEnd) {
         this.accordionItemPart.setToggleAtEnd(toggleAtEnd);
+        return self();
+    }
+
+    @Override
+    public boolean isHeadingLabel() {
+        return accordionItemPart.isHeadingLabel();
+    }
+
+    @Override
+    public ComponentOption<Boolean> getHeadingLabelOption() {
+        return accordionItemPart.getHeadingLabelOption();
+    }
+
+    @Override
+    public S setHeadingLabel(Boolean headingLabel) {
+        this.accordionItemPart.setHeadingLabel(headingLabel);
+        return self();
+    }
+
+    @Override
+    public Integer getLabelFontWeight() {
+        return accordionItemPart.getLabelFontWeight();
+    }
+
+    @Override
+    public ComponentOption<Integer> getLabelFontWeightOption() {
+        return accordionItemPart.getLabelFontWeightOption();
+    }
+
+    @Override
+    public S setLabelFontWeight(Integer labelFontWeight) {
+        this.accordionItemPart.setLabelFontWeight(labelFontWeight);
         return self();
     }
 

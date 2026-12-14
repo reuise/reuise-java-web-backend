@@ -1,4 +1,5 @@
 package dev.reuise.web.backend.image;
+import dev.reuise.core.ComponentAnimation;
 import dev.reuise.core.ComponentPart;
 import dev.reuise.core.ComponentType;
 import dev.reuise.core.CoreComponent;
@@ -7,20 +8,27 @@ import dev.reuise.core.Interaction;
 import dev.reuise.core.RootComponent;
 import dev.reuise.core.State;
 import dev.reuise.core.basecomponent.CoreBaseComponentOptions;
+import dev.reuise.core.image.ImagePlacement;
 import dev.reuise.core.option.OptionApplicator;
 import dev.reuise.core.theme.Theme;
 import dev.reuise.web.backend.WebBackendComponentFactory;
 import dev.reuise.web.backend.WebBackendComponentType;
+import dev.reuise.web.backend.WebBackendRootScope;
 import dev.reuise.web.backend.basecomponent.WebBackendBaseComponentPart;
+import dev.reuise.web.backend.document.DefaultWebBackendDocument;
 import dev.reuise.web.backend.link.WebBackendLink;
 import dev.reuise.web.core.WebRootComponent;
 import dev.reuise.web.core.hydration.ClientConfigurationSource;
 import dev.reuise.web.core.image.DefaultWebImagePart;
+import dev.reuise.web.core.image.ImageLoadedFade;
+import dev.reuise.web.core.image.ImagePlacementStyles;
+import dev.reuise.web.core.style.StyleOptions;
 import dev.reuise.webstyles.Style;
 import dev.reuise.webstyles.StyleBuilder;
 import dev.reuise.webstyles.StyleSheetFactory;
 import java.io.PrintWriter;
 import java.util.Collection;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 // Option: Hydrate - WEB_BACKEND
@@ -94,6 +102,36 @@ import java.util.Set;
 // add composition for baseComponent: log
 // add composition for baseComponent: removeFromParent
 public abstract class DefaultWebBackendImage<S extends DefaultWebBackendImage<S, O>, O extends WebBackendImageOptions> extends DefaultWebImagePart<S, O> implements ClientConfigurationSource , WebBackendComponentType<S, O> , WebBackendImage {
+    @Override
+    public S setAnimation(ComponentAnimation animation) {
+        super.setAnimation(animation);
+        if (ImageLoadedFade.isLoaded(animation))
+            registerLoader(loaderRoot());
+
+        return self();
+    }
+
+    private RootComponent loaderRoot() {
+        RootComponent root = getRootComponent();
+        return root != null ? root : WebBackendRootScope.get();
+    }
+
+    @SuppressWarnings("rawtypes")
+    private static void registerLoader(RootComponent root) {
+        if ((root instanceof DefaultWebBackendDocument) && (!hasLoader(root)))
+            ((DefaultWebBackendDocument) (root)).addScript(ImageLoadedFade.LOADER);
+
+    }
+
+    @SuppressWarnings("rawtypes")
+    private static boolean hasLoader(RootComponent root) {
+        if (!(root instanceof DefaultWebBackendDocument))
+            return false;
+
+        List<?> scripts = ((DefaultWebBackendDocument) (root)).getScript();
+        return (scripts != null) && scripts.contains(ImageLoadedFade.LOADER);
+    }
+
     protected final WebBackendBaseComponentPart baseComponentPart;
 
     private static final Map<Class<?>, CoreComponentOptions> clientConfigurationDefaults = new java.util.concurrent.ConcurrentHashMap<>();
@@ -138,7 +176,35 @@ public abstract class DefaultWebBackendImage<S extends DefaultWebBackendImage<S,
 
     // Implementation
     public void writeTo(PrintWriter writer) {
-        writeStartTag(writer, true);
+        ComponentAnimation animation = getAnimation();
+        if (ImageLoadedFade.isLoaded(animation)) {
+            setAttribute(ImageLoadedFade.ATTRIBUTE, ImageLoadedFade.PENDING);
+            setAttribute(ImageLoadedFade.TIMING_ATTRIBUTE, ImageLoadedFade.timing(animation));
+            // Without a head registration the loader runs inline, still before the image is parsed.
+            if (!hasLoader(loaderRoot()))
+                writer.write(("<script>" + ImageLoadedFade.LOADER) + "</script>");
+
+        } else {
+            removeAttribute(ImageLoadedFade.ATTRIBUTE);
+            removeAttribute(ImageLoadedFade.TIMING_ATTRIBUTE);
+        }
+        ImagePlacement placement = getPlacement();
+        if (placement == null) {
+            writeStartTag(writer, true);
+            return;
+        }
+        Style original = getInlineStyle();
+        StyleOptions style = new StyleOptions();
+        ImagePlacementStyles.apply(style, placement, false);
+        if (original != null)
+            style.append(original);
+
+        setInlineStyle(style);
+        try {
+            writeStartTag(writer, true);
+        } finally {
+            setInlineStyle(original);
+        }
     }
 
     public void writeStartTag(PrintWriter writer) {
@@ -297,10 +363,14 @@ public abstract class DefaultWebBackendImage<S extends DefaultWebBackendImage<S,
         return baseComponentPart.getRootComponent();
     }
 
+    // Implementation
     @Override
     public void setRootComponent(RootComponent rootComponent) {
         super.setRootComponent(rootComponent);
         this.baseComponentPart.setRootComponent(rootComponent);
+        if (ImageLoadedFade.isLoaded(getAnimation()))
+            registerLoader(rootComponent);
+
     }
 
     @Override
@@ -382,6 +452,13 @@ public abstract class DefaultWebBackendImage<S extends DefaultWebBackendImage<S,
     public Map<String, Object> getClientConfiguration() {
         dev.reuise.core.CoreComponentOptions defaults = clientConfigurationDefaults.computeIfAbsent(getComponentFactory().getClass(), ignored -> getComponentFactory().createImageOptions());
         java.util.Map<String, Object> values = new java.util.LinkedHashMap<>();
+        dev.reuise.web.core.hydration.ClientConfiguration.putDifferent(values, "intrinsicWidth", getIntrinsicWidth(), defaults.getOptionValue("intrinsicWidth"));
+        dev.reuise.web.core.hydration.ClientConfiguration.putDifferent(values, "intrinsicHeight", getIntrinsicHeight(), defaults.getOptionValue("intrinsicHeight"));
+        dev.reuise.web.core.hydration.ClientConfiguration.putDifferent(values, "loading", getLoading(), defaults.getOptionValue("loading"));
+        dev.reuise.web.core.hydration.ClientConfiguration.putDifferent(values, "decoding", getDecoding(), defaults.getOptionValue("decoding"));
+        dev.reuise.web.core.hydration.ClientConfiguration.putDifferent(values, "fetchPriority", getFetchPriority(), defaults.getOptionValue("fetchPriority"));
+        dev.reuise.web.core.hydration.ClientConfiguration.putDifferent(values, "sizes", getSizes(), defaults.getOptionValue("sizes"));
+        dev.reuise.web.core.hydration.ClientConfiguration.putDifferent(values, "srcSet", getSrcSet(), defaults.getOptionValue("srcSet"));
         dev.reuise.web.core.hydration.ClientConfiguration.putDifferent(values, "linkUrl", getLinkUrl(), defaults.getOptionValue("linkUrl"));
         if (getAnimation() != null) values.put("animation", dev.reuise.web.core.hydration.ClientConfiguration.encodeAnimation(getAnimation()));
         java.util.List<java.util.Map<String, Object>> states = new java.util.ArrayList<>(); java.util.Set<dev.reuise.core.State> hydrationStates = new java.util.LinkedHashSet<>(getStyleStates()); hydrationStates.addAll(((dev.reuise.core.option.OptionStateTracker) getBaseComponentPart()).getRecordedOptionStates()); for (dev.reuise.core.State state : hydrationStates) { if (state == null) continue; java.util.Map<String, Object> stateValues = new java.util.LinkedHashMap<>(); if (!stateValues.isEmpty()) states.add(dev.reuise.web.core.hydration.ClientConfiguration.state(state, stateValues)); };

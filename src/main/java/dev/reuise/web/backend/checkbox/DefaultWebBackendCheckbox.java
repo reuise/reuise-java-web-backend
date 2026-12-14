@@ -426,6 +426,7 @@ public abstract class DefaultWebBackendCheckbox<S extends DefaultWebBackendCheck
         java.util.Map<String, Object> values = new java.util.LinkedHashMap<>();
         dev.reuise.web.core.hydration.ClientConfiguration.putDifferent(values, "label", getLabel(), defaults.getOptionValue("label"));
         dev.reuise.web.core.hydration.ClientConfiguration.putDifferent(values, "checked", isChecked(), Boolean.TRUE.equals(defaults.getOptionValue("checked")));
+        dev.reuise.web.core.hydration.ClientConfiguration.putDifferent(values, "loading", isLoading(), Boolean.TRUE.equals(defaults.getOptionValue("loading")));
         java.util.List<java.util.Map<String, Object>> states = new java.util.ArrayList<>(); java.util.Set<dev.reuise.core.State> hydrationStates = new java.util.LinkedHashSet<>(getStyleStates()); hydrationStates.addAll(((dev.reuise.core.option.OptionStateTracker) getBaseComponentPart()).getRecordedOptionStates()); for (dev.reuise.core.State state : hydrationStates) { if (state == null) continue; java.util.Map<String, Object> stateValues = new java.util.LinkedHashMap<>(); if (!stateValues.isEmpty()) states.add(dev.reuise.web.core.hydration.ClientConfiguration.state(state, stateValues)); };
         return dev.reuise.web.core.hydration.ClientConfiguration.compact(values, states);
     }

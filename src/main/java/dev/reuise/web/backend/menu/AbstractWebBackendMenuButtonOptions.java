@@ -110,7 +110,7 @@ public abstract class AbstractWebBackendMenuButtonOptions<S extends AbstractWebB
 
         setTagName("div");
         setBaseStyleClass("reuise-menubutton");
-        setStoreInElementOptions(new ArrayList(Arrays.asList("label", "expanded", "actionMenu", "showChevron")));
+        setStoreInElementOptions(new ArrayList(Arrays.asList("label", "expanded", "actionMenu", "showChevron", "popupLayer", "popupAlignment")));
         return true;
     }
 

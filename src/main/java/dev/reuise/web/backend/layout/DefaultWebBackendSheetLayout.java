@@ -1,4 +1,5 @@
 package dev.reuise.web.backend.layout;
+import dev.reuise.core.ComponentAnimation;
 import dev.reuise.core.ComponentPart;
 import dev.reuise.core.ComponentType;
 import dev.reuise.core.CoreComponent;
@@ -82,6 +83,9 @@ import java.util.Set;
 // Option: Debug - CORE
 // Option: DebugId - CORE
 // base comp: splitContainer
+// add composition for splitContainer: setPanelAnimation
+// add composition for splitContainer: startPanelAnimation
+// add composition for splitContainer: cancelPanelAnimation
 // base comp: container
 // add composition for container: startAnimation
 // add composition for container: cancelAnimation
@@ -140,6 +144,21 @@ public abstract class DefaultWebBackendSheetLayout<S extends DefaultWebBackendSh
         parentComponentPart = containerPart.getParentComponentPart();
         baseComponentPart = parentComponentPart.getBaseComponentPart();
         addPart(ComponentPart.Type.BASE, splitContainerPart);
+    }
+
+    public S setPanelAnimation(ComponentAnimation animation) {
+        splitContainerPart.setPanelAnimation(animation);
+        return self();
+    }
+
+    public S startPanelAnimation() {
+        splitContainerPart.startPanelAnimation();
+        return self();
+    }
+
+    public S cancelPanelAnimation() {
+        splitContainerPart.cancelPanelAnimation();
+        return self();
     }
 
     public WebBackendSplitContainerPart getSplitContainerPart() {

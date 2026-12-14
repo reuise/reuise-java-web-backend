@@ -81,8 +81,9 @@ public abstract class DefaultWebBackendBaseComponent<S extends DefaultWebBackend
         boolean dependency = Boolean.TRUE.equals(split.isResizable()) && (!Boolean.FALSE.equals(hydrate));
         for (CoreSplitContainerPanel panel : new CoreSplitContainerPanel[]{ split.getStartPanel(), split.getEndPanel() }) {
             Object base = (panel == null) ? null : panel.getBaseComponentPart();
+            // Generation rebinds the raw self type to the composed class, which has different type parameters.
             if (base instanceof DefaultWebBackendBaseComponent)
-                ((DefaultWebBackendBaseComponent<?, ?>) (base)).splitPanelDependency = dependency;
+                ((DefaultWebBackendBaseComponent) (base)).splitPanelDependency = dependency;
 
         }
     }
@@ -329,10 +330,12 @@ public abstract class DefaultWebBackendBaseComponent<S extends DefaultWebBackend
         if (this.styleClasses == null)
             this.styleClasses = new ArrayList<>();
 
-        if (add)
-            this.styleClasses.add(styleClass);
-        else
-            this.styleClasses.remove(styleClass);
+        if (add) {
+            if (!this.styleClasses.contains(styleClass))
+                this.styleClasses.add(styleClass);
+
+        } else
+            this.styleClasses.removeIf(styleClass::equals);
 
         return self();
     }
@@ -375,6 +378,10 @@ public abstract class DefaultWebBackendBaseComponent<S extends DefaultWebBackend
         // Option values
         if (storeInElementOptions != null) {
             for (String opt : storeInElementOptions) {
+                // Debug is synchronized by its setter and only emitted when enabled.
+                if ("debug".equalsIgnoreCase(opt))
+                    continue;
+
                 Object value = options.getOptionValue(opt);
                 if (value != null)
                     /* value == null ? "null" : */
@@ -510,7 +517,7 @@ public abstract class DefaultWebBackendBaseComponent<S extends DefaultWebBackend
         if (this.styleClasses == null)
             this.styleClasses = new ArrayList<>();
 
-        this.styleClasses.remove(styleClass);
+        this.styleClasses.removeIf(styleClass::equals);
         return self();
     }
 

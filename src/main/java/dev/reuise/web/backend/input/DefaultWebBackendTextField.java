@@ -491,6 +491,7 @@ public abstract class DefaultWebBackendTextField<S extends DefaultWebBackendText
     public Map<String, Object> getClientConfiguration() {
         dev.reuise.core.CoreComponentOptions defaults = clientConfigurationDefaults.computeIfAbsent(getComponentFactory().getClass(), ignored -> getComponentFactory().createTextFieldOptions());
         java.util.Map<String, Object> values = new java.util.LinkedHashMap<>();
+        dev.reuise.web.core.hydration.ClientConfiguration.putDifferent(values, "loading", isLoading(), Boolean.TRUE.equals(defaults.getOptionValue("loading")));
         dev.reuise.web.core.hydration.ClientConfiguration.putDifferent(values, "size", getSize(), defaults.getOptionValue("size"));
         dev.reuise.web.core.hydration.ClientConfiguration.putDifferent(values, "error", isError(), Boolean.TRUE.equals(defaults.getOptionValue("error")));
         dev.reuise.web.core.hydration.ClientConfiguration.putDifferent(values, "supportingText", getSupportingText(), defaults.getOptionValue("supportingText"));

@@ -1,4 +1,5 @@
 package dev.reuise.web.backend.view;
+import dev.reuise.core.ComponentAnimation;
 import dev.reuise.core.ComponentPart;
 import dev.reuise.core.ComponentType;
 import dev.reuise.core.CoreComponent;
@@ -90,6 +91,9 @@ import java.util.Set;
 // add composition for sheetLayout: setMinSheetSize
 // add composition for sheetLayout: setMaxSheetSize
 // base comp: splitContainer
+// add composition for splitContainer: setPanelAnimation
+// add composition for splitContainer: startPanelAnimation
+// add composition for splitContainer: cancelPanelAnimation
 // base comp: container
 // add composition for container: startAnimation
 // add composition for container: cancelAnimation
@@ -203,6 +207,21 @@ public abstract class DefaultWebBackendSheetRouteLayout<S extends DefaultWebBack
             routeLayout.setTheme(theme);
 
         this.sheetLayoutPart.setTheme(theme);
+        return self();
+    }
+
+    public S setPanelAnimation(ComponentAnimation animation) {
+        sheetLayoutPart.setPanelAnimation(animation);
+        return self();
+    }
+
+    public S startPanelAnimation() {
+        sheetLayoutPart.startPanelAnimation();
+        return self();
+    }
+
+    public S cancelPanelAnimation() {
+        sheetLayoutPart.cancelPanelAnimation();
         return self();
     }
 
